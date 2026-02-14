@@ -1,0 +1,651 @@
+/**
+ * 首页样式 - iOS 26 Liquid Glass 风格
+ * 基于 Apple WWDC 2025 发布的全新设计语言
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.index-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+}
+
+// ============================================================
+// 加载状态
+// ============================================================
+.loading-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid rgba($primary-500, 0.15);
+  border-top-color: $primary-500;
+  border-radius: 50%;
+  animation: spin 0.8s $ease-smooth infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 头部
+// ============================================================
+.header {
+  padding: $spacing-xl $spacing-lg $spacing-lg;
+  @include liquid-glass-solid;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.greeting {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.greeting-content {
+  flex: 1;
+}
+
+.greeting-text {
+  font-size: $font-size-base;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+// iOS 26 Large Title 风格 - 更大更粗
+.user-name {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  line-height: $line-height-tight;
+  max-width: 480rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-400, $primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.3);
+  transition: transform 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-text {
+  font-size: $font-size-lg;
+  color: $color-white;
+  font-weight: $font-weight-bold;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 搜索框
+// ============================================================
+.search-section {
+  padding: $spacing-sm $spacing-lg $spacing-lg;
+  @include liquid-glass-solid;
+}
+
+.search-bar {
+  @include search-bar-glass;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.98);
+    background: $glass-white;
+  }
+}
+
+.search-icon {
+  font-size: $font-size-xl;
+  color: $surface-400;
+  margin-right: $spacing-md;
+}
+
+.search-placeholder {
+  font-size: $font-size-md;
+  color: $surface-400;
+  flex: 1;
+}
+
+// ============================================================
+// 内容区域
+// ============================================================
+.content {
+  padding: $spacing-lg;
+}
+
+// ============================================================
+// 复习 CTA 卡片 - Liquid Glass + 鲜艳渐变
+// ============================================================
+.review-cta {
+  display: flex;
+  align-items: center;
+  padding: $spacing-xl;
+  background: linear-gradient(135deg, $primary-500 0%, $color-indigo 100%);
+  border-radius: $radius-xl;
+  margin-bottom: $spacing-xl;
+  box-shadow: 0 12rpx 40rpx rgba($primary-500, 0.35);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s $ease-spring;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.4);
+  }
+}
+
+.cta-icon {
+  width: 88rpx;
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: $blur-sm;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-lg;
+}
+
+.icon-text {
+  font-size: $font-size-2xl;
+}
+
+.cta-content {
+  flex: 1;
+}
+
+.cta-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  display: block;
+}
+
+.cta-subtitle {
+  font-size: $font-size-base;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: $spacing-xs;
+}
+
+.cta-arrow {
+  font-size: $font-size-2xl;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: $font-weight-regular;
+}
+
+// ============================================================
+// 统计卡片 - Liquid Glass 风格
+// ============================================================
+.stats-section {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xl;
+  overflow-x: auto;
+  padding-bottom: $spacing-xs;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 160rpx;
+  @include glass-card;
+  padding: $spacing-lg $spacing-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.96);
+    background: $glass-white-ultra;
+  }
+}
+
+.stat-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-md;
+  
+  text {
+    font-size: $font-size-xl;
+  }
+  
+  &.primary {
+    background: rgba($primary-500, 0.15);
+    box-shadow: 0 4rpx 12rpx rgba($primary-500, 0.2);
+  }
+  
+  &.emerald {
+    background: rgba($color-success, 0.15);
+    box-shadow: 0 4rpx 12rpx rgba($color-success, 0.2);
+  }
+  
+  &.amber {
+    background: rgba($color-warning, 0.15);
+    box-shadow: 0 4rpx 12rpx rgba($color-warning, 0.2);
+  }
+  
+  &.violet {
+    background: rgba($color-purple, 0.15);
+    box-shadow: 0 4rpx 12rpx rgba($color-purple, 0.2);
+  }
+}
+
+.stat-info {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  line-height: $line-height-tight;
+}
+
+.stat-label {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-top: $spacing-xs;
+  white-space: nowrap;
+  font-weight: $font-weight-medium;
+}
+
+// ============================================================
+// iOS 26 Section 风格
+// ============================================================
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md 0;
+  margin-bottom: $spacing-md;
+}
+
+.section-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+}
+
+.section-link {
+  font-size: $font-size-md;
+  color: $primary-500;
+  font-weight: $font-weight-semibold;
+  transition: opacity 0.15s ease;
+  
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+// ============================================================
+// 快捷功能 - Liquid Glass Grid
+// ============================================================
+.quick-grid {
+  display: flex;
+  justify-content: space-between;
+  @include glass-card-elevated;
+  padding: $spacing-xl;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  
+  &:active {
+    .quick-icon {
+      transform: scale(0.88);
+    }
+  }
+}
+
+.quick-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-md;
+  transition: transform 0.2s $ease-spring;
+  position: relative;
+  
+  text {
+    font-size: $font-size-2xl;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: $radius-xl;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  &.ai {
+    background: linear-gradient(135deg, $color-indigo, darken($color-indigo, 10%));
+    box-shadow: 0 8rpx 24rpx rgba($color-indigo, 0.35);
+  }
+  
+  &.review {
+    background: linear-gradient(135deg, $color-pink, darken($color-pink, 10%));
+    box-shadow: 0 8rpx 24rpx rgba($color-pink, 0.35);
+  }
+  
+  &.mindmap {
+    background: linear-gradient(135deg, $color-success, darken($color-success, 10%));
+    box-shadow: 0 8rpx 24rpx rgba($color-success, 0.35);
+  }
+  
+  &.doc {
+    background: linear-gradient(135deg, $primary-500, $primary-600);
+    box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  }
+}
+
+.quick-label {
+  font-size: $font-size-sm;
+  color: $surface-700;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+// ============================================================
+// 最近笔记 - Liquid Glass Card
+// ============================================================
+.notes-card {
+  @include glass-card;
+  overflow: hidden;
+}
+
+.note-item {
+  @include list-item;
+  @include list-item-separator;
+  background: transparent;
+  padding: $spacing-lg;
+  transition: background 0.15s $ease-smooth;
+  
+  &:active {
+    background: rgba($surface-100, 0.5);
+  }
+}
+
+.note-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: $spacing-lg;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.note-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.note-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-meta {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-top: $spacing-xs;
+  display: block;
+}
+
+.note-arrow {
+  font-size: $font-size-xl;
+  color: $surface-300;
+  margin-left: $spacing-md;
+  flex-shrink: 0;
+}
+
+// ============================================================
+// 知识分区 - Liquid Glass Grid Cards
+// ============================================================
+.categories-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+}
+
+.category-card {
+  @include glass-card;
+  padding: $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.97);
+    background: $glass-white-ultra;
+  }
+}
+
+.category-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.category-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.category-name {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-count {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-top: $spacing-xs;
+}
+
+// ============================================================
+// AI 助手推广卡片 - Liquid Glass + 渐变
+// ============================================================
+.ai-promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-xl;
+  background: linear-gradient(135deg, $color-indigo 0%, $color-purple 100%);
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: 0 12rpx 40rpx rgba($color-indigo, 0.35);
+  transition: all 0.2s $ease-spring;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.promo-content {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: $blur-sm;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  text {
+    font-size: $font-size-2xl;
+  }
+}
+
+.promo-text {
+  flex: 1;
+}
+
+.promo-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  display: block;
+}
+
+.promo-desc {
+  font-size: $font-size-base;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: $spacing-xs;
+}
+
+.promo-arrow {
+  font-size: $font-size-2xl;
+  color: rgba(255, 255, 255, 0.7);
+  position: relative;
+  z-index: 1;
+}
+
+.promo-bg-circle {
+  position: absolute;
+  top: -40%;
+  right: -5%;
+  width: 200rpx;
+  height: 200rpx;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  
+  &.small {
+    top: auto;
+    bottom: -30%;
+    right: 25%;
+    width: 140rpx;
+    height: 140rpx;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+// ============================================================
+// 空状态
+// ============================================================
+.empty-state {
+  @include empty-state;
+}
+
+// ============================================================
+// FAB 按钮 - iOS 26 风格 + 鲜艳阴影
+// ============================================================
+.fab-button {
+  @include fab;
+  background: linear-gradient(135deg, $primary-500, $primary-600);
+  box-shadow: 0 12rpx 32rpx rgba($primary-500, 0.45);
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.88);
+    box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.5);
+  }
+}
+
+// ============================================================
+// 底部安全区
+// ============================================================
+.safe-bottom {
+  height: calc(env(safe-area-inset-bottom) + 140rpx);
+}

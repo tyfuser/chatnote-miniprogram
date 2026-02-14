@@ -1,0 +1,591 @@
+/**
+ * 生成思维导图页面样式 - iOS 26 Liquid Glass 风格
+ * 环形渐变进度 + 毛玻璃卡片 + 弹性动画
+ * 
+ * @author 小华同学 AI
+ * @updated 2026-02-15
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.mindmap-generate-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $surface-50 100%);
+  padding: $spacing-lg;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+}
+
+// ============================================================
+// 加载状态 - Liquid Glass 风格
+// ============================================================
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  
+  .loading-spinner {
+    width: 56rpx;
+    height: 56rpx;
+    border: 4rpx solid rgba($surface-300, 0.5);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: ios-spin 0.8s $ease-smooth infinite;
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.2);
+  }
+  
+  text {
+    margin-top: $spacing-lg;
+    color: $surface-500;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+  }
+}
+
+@keyframes ios-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================================
+// 介绍区域 - Liquid Glass Hero Card
+// ============================================================
+.intro-section {
+  @include glass-card-elevated;
+  padding: $spacing-2xl $spacing-lg;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+  animation: slide-up 0.5s $ease-bounce;
+  overflow: hidden;
+  position: relative;
+  
+  // 装饰性渐变光晕
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(
+      ellipse at center,
+      rgba($primary-500, 0.08) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(32rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.intro-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto $spacing-lg;
+  background: linear-gradient(135deg, $primary-400 0%, $primary-500 100%);
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 8rpx 24rpx rgba($primary-500, 0.35),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+  
+  text {
+    font-size: 60rpx;
+    filter: brightness(10);
+  }
+}
+
+.intro-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-sm;
+  letter-spacing: -0.5rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-desc {
+  font-size: $font-size-md;
+  color: $surface-600;
+  line-height: $line-height-relaxed;
+  position: relative;
+  z-index: 1;
+}
+
+// ============================================================
+// 选择区域 - Liquid Glass Grouped List
+// ============================================================
+.select-section {
+  @include glass-card;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  animation: slide-up 0.5s $ease-bounce 0.1s backwards;
+}
+
+.section-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-lg;
+  display: block;
+  letter-spacing: -0.3rpx;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  @include liquid-glass-thin;
+  border-radius: $radius-lg;
+  border: 2rpx solid transparent;
+  transition: all 0.3s $ease-spring;
+  
+  &.selected {
+    background: rgba($primary-500, 0.12);
+    border-color: rgba($primary-500, 0.5);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.15);
+    
+    .category-icon {
+      background: linear-gradient(135deg, $primary-500 0%, $primary-400 100%);
+      box-shadow: 0 4rpx 12rpx rgba($primary-500, 0.3);
+      
+      text {
+        filter: brightness(10);
+      }
+    }
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.category-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-lg;
+  @include liquid-glass-solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  transition: all 0.3s $ease-spring;
+  
+  text {
+    font-size: 32rpx;
+  }
+}
+
+.category-info {
+  flex: 1;
+}
+
+.category-name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.category-count {
+  font-size: $font-size-sm;
+  color: $surface-500;
+}
+
+.category-check {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-500 0%, $primary-400 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba($primary-500, 0.35);
+  animation: check-appear 0.3s $ease-bounce;
+  
+  text {
+    font-size: $font-size-sm;
+    color: $color-white;
+  }
+}
+
+@keyframes check-appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// ============================================================
+// 空状态
+// ============================================================
+.empty-category {
+  text-align: center;
+  padding: $spacing-2xl;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.35;
+}
+
+.empty-text {
+  font-size: $font-size-md;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+}
+
+// ============================================================
+// 提示信息 - Liquid Glass Info Banner
+// ============================================================
+.info-section {
+  @include liquid-glass-thin;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  background: linear-gradient(
+    135deg, 
+    rgba($primary-500, 0.12) 0%, 
+    rgba($color-teal, 0.08) 100%
+  );
+  border: 1rpx solid rgba($primary-500, 0.2);
+  animation: slide-up 0.5s $ease-bounce 0.2s backwards;
+}
+
+.info-content {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.info-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-500 0%, $primary-400 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba($primary-500, 0.3);
+  
+  text {
+    font-size: $font-size-xs;
+    color: $color-white;
+  }
+}
+
+.info-text {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $primary-700;
+  line-height: $line-height-relaxed;
+}
+
+// ============================================================
+// 生成按钮 - 彩色阴影主按钮
+// ============================================================
+.action-section {
+  margin-top: $spacing-xl;
+  animation: slide-up 0.5s $ease-bounce 0.3s backwards;
+}
+
+.generate-btn {
+  @include btn-primary;
+  width: 100%;
+  padding: $spacing-lg;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  transition: all 0.3s $ease-spring;
+  position: relative;
+  overflow: hidden;
+  
+  // 按钮光泽效果
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+  
+  &.disabled {
+    opacity: 0.5;
+    box-shadow: none;
+    
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// ============================================================
+// 生成中状态 - 环形渐变进度
+// ============================================================
+.generating-section {
+  @include glass-card-elevated;
+  padding: $spacing-2xl;
+  text-align: center;
+  animation: fade-scale-in 0.4s $ease-bounce;
+}
+
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 环形渐变进度指示器
+.generating-progress {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  margin: 0 auto $spacing-xl;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 4rpx 12rpx rgba($primary-500, 0.25));
+  
+  .progress-bg {
+    fill: none;
+    stroke: rgba($surface-200, 0.6);
+    stroke-width: 10rpx;
+  }
+  
+  .progress-bar {
+    fill: none;
+    stroke: url(#gradient-progress);
+    stroke-width: 10rpx;
+    stroke-linecap: round;
+    stroke-dasharray: 502;
+    stroke-dashoffset: 502;
+    animation: ring-progress 2.5s $ease-smooth infinite;
+  }
+}
+
+// SVG 渐变定义（需要在 wxml 中定义）
+.progress-gradient {
+  stop:first-child {
+    stop-color: $color-teal;
+  }
+  stop:last-child {
+    stop-color: $primary-500;
+  }
+}
+
+@keyframes ring-progress {
+  0% {
+    stroke-dashoffset: 502;
+    stroke: $color-teal;
+  }
+  50% {
+    stroke-dashoffset: 125;
+    stroke: $primary-500;
+  }
+  100% {
+    stroke-dashoffset: 502;
+    stroke: $color-purple;
+  }
+}
+
+.progress-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 56rpx;
+  animation: icon-pulse 1.5s $ease-smooth infinite;
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+// 简化版旋转加载器
+.generating-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto $spacing-xl;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 6rpx solid rgba($surface-200, 0.6);
+    border-radius: 50%;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 6rpx solid transparent;
+    border-top-color: $primary-500;
+    border-right-color: $color-teal;
+    border-radius: 50%;
+    animation: gradient-spin 1s $ease-smooth infinite;
+    filter: drop-shadow(0 2rpx 8rpx rgba($primary-500, 0.3));
+  }
+}
+
+@keyframes gradient-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.generating-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.generating-hint {
+  font-size: $font-size-md;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+}
+
+// 进度步骤指示 - Liquid Glass 风格
+.generating-steps {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+  text-align: left;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md;
+  @include liquid-glass-thin;
+  border-radius: $radius-lg;
+  transition: all 0.3s $ease-spring;
+  
+  &.active {
+    background: rgba($primary-500, 0.12);
+    border-color: rgba($primary-500, 0.3);
+    
+    .step-icon {
+      background: linear-gradient(135deg, $primary-500 0%, $primary-400 100%);
+      color: $color-white;
+      box-shadow: 0 4rpx 12rpx rgba($primary-500, 0.35);
+      animation: step-pulse 1s $ease-smooth infinite;
+    }
+  }
+  
+  &.completed {
+    .step-icon {
+      background: linear-gradient(135deg, $color-success 0%, $color-mint 100%);
+      color: $color-white;
+      box-shadow: 0 4rpx 12rpx rgba($color-success, 0.35);
+    }
+    
+    .step-text {
+      color: $color-success;
+    }
+  }
+}
+
+@keyframes step-pulse {
+  0%, 100% {
+    box-shadow: 0 4rpx 12rpx rgba($primary-500, 0.35);
+  }
+  50% {
+    box-shadow: 0 4rpx 20rpx rgba($primary-500, 0.5);
+  }
+}
+
+.step-icon {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  @include liquid-glass-solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xs;
+  color: $surface-500;
+  transition: all 0.3s $ease-spring;
+}
+
+.step-text {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $surface-700;
+  font-weight: $font-weight-medium;
+  transition: color 0.3s ease;
+}

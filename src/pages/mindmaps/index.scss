@@ -1,0 +1,402 @@
+/**
+ * 思维导图列表页面样式 - iOS 26 Liquid Glass 风格
+ * 毛玻璃卡片 + 弹性动画 + 彩色阴影
+ * 
+ * @author 小华同学 AI
+ * @updated 2026-02-15
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.mindmaps-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $surface-50 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================================
+// 筛选区域 - Liquid Glass 风格
+// ============================================================
+.filter-section {
+  padding: $spacing-md $spacing-lg;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  @include liquid-glass-solid;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+.category-scroll {
+  white-space: nowrap;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category-tags {
+  display: inline-flex;
+  gap: $spacing-sm;
+  padding-right: $spacing-lg;
+}
+
+.category-tag {
+  @include pill-glass;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-sm;
+  transition: all 0.3s $ease-spring;
+  
+  &.active {
+    @include pill-filled;
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.35);
+  }
+  
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+// ============================================================
+// 思维导图列表 - Liquid Glass 卡片
+// ============================================================
+.mindmaps-list {
+  flex: 1;
+  padding: $spacing-lg;
+}
+
+.mindmap-card {
+  @include glass-card-elevated;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  transition: all 0.3s $ease-spring;
+  animation: card-appear 0.5s $ease-bounce backwards;
+  
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+  
+  &:active {
+    transform: scale(0.98) translateY(2rpx);
+    box-shadow: $shadow-inset-glass, $shadow-sm;
+  }
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(32rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mindmap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.mindmap-category {
+  @include pill-tinted;
+  padding: $spacing-xs $spacing-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  box-shadow: 0 2rpx 8rpx rgba($primary-500, 0.15);
+}
+
+.mindmap-date {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+}
+
+// 预览卡片 - 内嵌毛玻璃效果
+.mindmap-preview {
+  @include liquid-glass-thin;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  max-height: 280rpx;
+  overflow: hidden;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80rpx;
+    background: linear-gradient(
+      to bottom,
+      rgba($glass-white, 0) 0%,
+      $glass-white 100%
+    );
+    pointer-events: none;
+  }
+}
+
+.preview-text {
+  font-size: $font-size-sm;
+  color: $surface-700;
+  line-height: $line-height-relaxed;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mindmap-meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $surface-500;
+  
+  .meta-icon {
+    font-size: $font-size-sm;
+    opacity: 0.7;
+  }
+}
+
+// 操作按钮 - 带彩色阴影
+.mindmap-actions {
+  display: flex;
+  gap: $spacing-sm;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid rgba($surface-200, 0.6);
+}
+
+.action-btn {
+  flex: 1;
+  padding: $spacing-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  background: rgba($primary-500, 0.1);
+  color: $primary-500;
+  transition: all 0.25s $ease-spring;
+  border: none;
+  
+  &::after {
+    border: none;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+    background: rgba($primary-500, 0.18);
+  }
+  
+  &.danger {
+    background: rgba($color-error, 0.1);
+    color: $color-error;
+    
+    &:active {
+      background: rgba($color-error, 0.18);
+    }
+  }
+}
+
+// ============================================================
+// 加载状态 - iOS 26 风格
+// ============================================================
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3xl;
+  
+  .loading-spinner {
+    width: 56rpx;
+    height: 56rpx;
+    border: 4rpx solid rgba($surface-300, 0.5);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: ios-spin 0.8s $ease-smooth infinite;
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.2);
+  }
+  
+  text {
+    margin-top: $spacing-lg;
+    color: $surface-500;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+  }
+}
+
+@keyframes ios-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-xl;
+  
+  .mini-spinner {
+    width: 32rpx;
+    height: 32rpx;
+    border: 3rpx solid rgba($surface-300, 0.5);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: ios-spin 0.8s $ease-smooth infinite;
+  }
+  
+  text {
+    font-size: $font-size-sm;
+    color: $surface-500;
+  }
+}
+
+.no-more {
+  text-align: center;
+  padding: $spacing-xl;
+  font-size: $font-size-sm;
+  color: $surface-400;
+  font-weight: $font-weight-medium;
+}
+
+// ============================================================
+// 空状态 - Liquid Glass 风格
+// ============================================================
+.empty-state {
+  @include empty-state;
+  padding: $spacing-3xl $spacing-xl;
+  animation: empty-appear 0.6s $ease-bounce;
+}
+
+@keyframes empty-appear {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+  opacity: 0.35;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16rpx);
+  }
+}
+
+.empty-text {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+}
+
+.empty-hint {
+  font-size: $font-size-md;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+}
+
+.empty-btn {
+  @include btn-primary;
+  margin-top: $spacing-xl;
+  padding: $spacing-md $spacing-2xl;
+  border-radius: $radius-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  transition: all 0.3s $ease-spring;
+  
+  text {
+    color: $color-white;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+  }
+  
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+}
+
+// ============================================================
+// 安全区域
+// ============================================================
+.safe-area-bottom {
+  height: 140rpx;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// ============================================================
+// 浮动操作按钮 - Liquid Glass FAB
+// ============================================================
+.fab {
+  position: fixed;
+  right: $spacing-lg;
+  bottom: calc(32rpx + 100rpx + env(safe-area-inset-bottom));
+  width: 120rpx;
+  height: 120rpx;
+  background: $primary-500;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 8rpx 24rpx rgba($primary-500, 0.35),
+    0 16rpx 48rpx rgba($primary-500, 0.2),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s $ease-spring;
+  animation: fab-appear 0.5s $ease-bounce 0.3s backwards;
+  
+  text {
+    font-size: 48rpx;
+    color: $color-white;
+  }
+  
+  &:active {
+    transform: scale(0.9);
+    box-shadow: 
+      0 4rpx 16rpx rgba($primary-500, 0.4),
+      0 8rpx 24rpx rgba($primary-500, 0.25);
+  }
+}
+
+@keyframes fab-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

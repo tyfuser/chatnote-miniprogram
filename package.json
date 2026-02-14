@@ -1,0 +1,65 @@
+{
+  "name": "chatnote-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatNote 微信小程序",
+  "templateInfo": {
+    "name": "default",
+    "typescript": true,
+    "css": "sass"
+  },
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "npm run build:weapp -- --watch",
+    "build:swan": "taro build --type swan",
+    "dev:swan": "npm run build:swan -- --watch",
+    "build:alipay": "taro build --type alipay",
+    "dev:alipay": "npm run build:alipay -- --watch",
+    "build:tt": "taro build --type tt",
+    "dev:tt": "npm run build:tt -- --watch",
+    "build:h5": "taro build --type h5",
+    "dev:h5": "npm run build:h5 -- --watch",
+    "build:rn": "taro build --type rn",
+    "dev:rn": "npm run build:rn -- --watch"
+  },
+  "browserslist": [
+    "last 3 versions",
+    "Android >= 4.1",
+    "ios >= 8"
+  ],
+  "author": "小华同学 ai",
+  "dependencies": {
+    "@babel/runtime": "^7.24.0",
+    "@tarojs/components": "4.1.11",
+    "@tarojs/helper": "4.1.11",
+    "@tarojs/plugin-framework-react": "^4.1.11",
+    "@tarojs/plugin-platform-alipay": "4.1.11",
+    "@tarojs/plugin-platform-jd": "4.1.11",
+    "@tarojs/plugin-platform-qq": "4.1.11",
+    "@tarojs/plugin-platform-swan": "4.1.11",
+    "@tarojs/plugin-platform-tt": "4.1.11",
+    "@tarojs/plugin-platform-weapp": "4.1.11",
+    "@tarojs/react": "4.1.11",
+    "@tarojs/runtime": "4.1.11",
+    "@tarojs/shared": "4.1.11",
+    "@tarojs/taro": "4.1.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-react": "^7.28.5",
+    "@tarojs/cli": "4.1.11",
+    "@tarojs/webpack5-runner": "4.1.11",
+    "@types/react": "^18.3.1",
+    "babel-preset-taro": "4.1.11",
+    "eslint": "^8.57.0",
+    "eslint-config-taro": "4.1.11",
+    "postcss": "^8.4.38",
+    "sass": "^1.77.0",
+    "stylelint": "^16.5.0",
+    "typescript": "^5.4.5",
+    "webpack": "5.91.0"
+  }
+}

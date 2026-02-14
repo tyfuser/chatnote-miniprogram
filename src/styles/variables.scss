@@ -1,0 +1,590 @@
+/**
+ * iOS 26 Liquid Glass 设计系统
+ * 基于 Apple WWDC 2025 发布的全新设计语言
+ * 
+ * @author 小华同学 ai
+ * @created 2026-01-28
+ * @updated 2026-02-14
+ */
+
+// ============================================================
+// 色彩系统 - iOS 26 鲜艳色彩
+// ============================================================
+
+// 主色 - 更鲜艳的蓝色
+$primary-50: #e8f4ff;
+$primary-100: #d0e8ff;
+$primary-200: #a8d4ff;
+$primary-300: #70b8ff;
+$primary-400: #3898ff;
+$primary-500: #0A84FF;  // iOS 26 蓝色（更鲜艳）
+$primary-600: #0070e0;
+$primary-700: #0060c0;
+$primary-800: #0050a0;
+$primary-900: #003d7a;
+
+// 中性色 - iOS 26 更轻盈的灰色
+$surface-0: #ffffff;
+$surface-50: #fafafa;
+$surface-100: #f5f5f7;   // 主背景
+$surface-150: #ebebed;
+$surface-200: #e0e0e2;   // 分隔线
+$surface-300: #c8c8cc;
+$surface-400: #aeaeb2;
+$surface-500: #8e8e93;   // 次要文字
+$surface-600: #636366;
+$surface-700: #48484a;
+$surface-800: #3a3a3c;
+$surface-900: #1c1c1e;   // 主文字
+
+// 语义色 - iOS 26 更鲜艳
+$color-success: #30D158;  // iOS Green
+$color-warning: #FF9F0A;  // iOS Orange
+$color-error: #FF453A;    // iOS Red
+$color-info: #0A84FF;     // iOS Blue
+$color-purple: #BF5AF2;   // iOS Purple
+$color-pink: #FF375F;     // iOS Pink
+$color-teal: #64D2FF;     // iOS Teal
+$color-indigo: #5E5CE6;   // iOS Indigo
+$color-mint: #00C7BE;     // iOS Mint
+$color-cyan: #32D4DE;     // iOS Cyan
+$color-yellow: #FFD60A;   // iOS Yellow
+
+// 兼容变量
+$color-primary: $primary-500;
+$color-accent: $primary-400;
+$color-background: $surface-100;
+$color-text: $surface-900;
+$color-text-secondary: $surface-600;
+$color-text-light: $surface-500;
+$color-white: #ffffff;
+$color-border: $surface-200;
+
+// ============================================================
+// Liquid Glass 材质系统
+// ============================================================
+
+// 玻璃背景色（带透明度）
+$glass-white: rgba(255, 255, 255, 0.72);
+$glass-white-thin: rgba(255, 255, 255, 0.50);
+$glass-white-ultra: rgba(255, 255, 255, 0.85);
+$glass-dark: rgba(28, 28, 30, 0.72);
+$glass-dark-thin: rgba(28, 28, 30, 0.50);
+$glass-tint: rgba(10, 132, 255, 0.15);
+
+// 模糊效果
+$blur-sm: blur(10rpx);
+$blur-md: blur(20rpx);
+$blur-lg: blur(40rpx);
+$blur-xl: blur(80rpx);
+
+// 饱和度增强
+$saturate-normal: saturate(180%);
+$saturate-high: saturate(200%);
+
+// ============================================================
+// 圆角规范 - iOS 26 更圆润
+// ============================================================
+$radius-xs: 12rpx;      // 6px
+$radius-sm: 20rpx;      // 10px
+$radius-md: 28rpx;      // 14px
+$radius-lg: 40rpx;      // 20px - 卡片
+$radius-xl: 56rpx;      // 28px - 大卡片
+$radius-2xl: 80rpx;     // 40px - 底部弹窗
+$radius-full: 9999rpx;  // 圆形
+
+// 兼容旧变量
+$radius-card: $radius-lg;
+
+// ============================================================
+// 阴影规范 - iOS 26 更柔和自然
+// ============================================================
+$shadow-xs: 0 1rpx 3rpx rgba(0, 0, 0, 0.04), 0 1rpx 2rpx rgba(0, 0, 0, 0.02);
+$shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06), 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+$shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08), 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+$shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.12), 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+$shadow-xl: 0 16rpx 64rpx rgba(0, 0, 0, 0.16), 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+
+// 内阴影（用于 Liquid Glass）
+$shadow-inset-light: inset 0 1rpx 0 rgba(255, 255, 255, 0.5);
+$shadow-inset-dark: inset 0 -1rpx 0 rgba(0, 0, 0, 0.05);
+$shadow-inset-glass: inset 0 1rpx 0 rgba(255, 255, 255, 0.3), inset 0 -1rpx 0 rgba(0, 0, 0, 0.05);
+
+// ============================================================
+// 间距规范 - 8pt Grid
+// ============================================================
+$spacing-2xs: 4rpx;
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-2xl: 64rpx;
+$spacing-3xl: 96rpx;
+$spacing-4xl: 128rpx;
+
+// ============================================================
+// 字体规范 - iOS 26 更粗更大的标题
+// ============================================================
+$font-size-2xs: 20rpx;  // 10px
+$font-size-xs: 24rpx;   // 12px - Caption
+$font-size-sm: 28rpx;   // 14px - Footnote
+$font-size-base: 32rpx; // 16px - Subheadline
+$font-size-md: 34rpx;   // 17px - Body
+$font-size-lg: 40rpx;   // 20px - Title 3
+$font-size-xl: 48rpx;   // 24px - Title 2
+$font-size-2xl: 56rpx;  // 28px - Title 1
+$font-size-3xl: 68rpx;  // 34px - Large Title
+$font-size-4xl: 80rpx;  // 40px - Extra Large
+
+// 字重
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-heavy: 800;
+
+// 行高
+$line-height-tight: 1.15;
+$line-height-snug: 1.3;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ============================================================
+// Liquid Glass 组件 Mixins
+// ============================================================
+
+// Liquid Glass 材质
+@mixin liquid-glass {
+  background: $glass-white;
+  backdrop-filter: $blur-md $saturate-normal;
+  -webkit-backdrop-filter: $blur-md $saturate-normal;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  box-shadow: $shadow-inset-glass, $shadow-sm;
+}
+
+@mixin liquid-glass-thin {
+  background: $glass-white-thin;
+  backdrop-filter: $blur-lg $saturate-high;
+  -webkit-backdrop-filter: $blur-lg $saturate-high;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+@mixin liquid-glass-solid {
+  background: $glass-white-ultra;
+  backdrop-filter: $blur-sm;
+  -webkit-backdrop-filter: $blur-sm;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  box-shadow: $shadow-inset-light, $shadow-xs;
+}
+
+// Liquid Glass 卡片
+@mixin glass-card {
+  @include liquid-glass;
+  border-radius: $radius-lg;
+}
+
+@mixin glass-card-elevated {
+  @include liquid-glass;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-inset-glass, $shadow-md;
+}
+
+// 纯白卡片（传统风格）
+@mixin card {
+  background: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-xs;
+}
+
+@mixin card-elevated {
+  background: $color-white;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+}
+
+// ============================================================
+// iOS 26 风格列表
+// ============================================================
+
+@mixin list-item {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  background: $color-white;
+  min-height: 96rpx;
+  transition: background 0.15s ease;
+  
+  &:active {
+    background: $surface-100;
+  }
+}
+
+@mixin list-item-separator {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: $spacing-lg;
+    right: 0;
+    bottom: 0;
+    height: 1rpx;
+    background: $surface-200;
+  }
+  
+  &:last-child::after {
+    display: none;
+  }
+}
+
+// ============================================================
+// iOS 26 风格按钮
+// ============================================================
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md $spacing-xl;
+  border-radius: $radius-md;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-md;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  border: none;
+  
+  &::after {
+    border: none;
+  }
+  
+  &[disabled] {
+    opacity: 0.35;
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $primary-500;
+  color: $color-white;
+  
+  &:active {
+    background: $primary-600;
+    transform: scale(0.97);
+  }
+}
+
+@mixin btn-glass {
+  @include btn-base;
+  @include liquid-glass;
+  color: $primary-500;
+  
+  &:active {
+    background: $glass-white-ultra;
+    transform: scale(0.97);
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  background: rgba($primary-500, 0.12);
+  color: $primary-500;
+  
+  &:active {
+    background: rgba($primary-500, 0.18);
+    transform: scale(0.97);
+  }
+}
+
+@mixin btn-text {
+  @include btn-base;
+  background: transparent;
+  color: $primary-500;
+  padding: $spacing-sm $spacing-md;
+  
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+@mixin btn-destructive {
+  @include btn-base;
+  background: $color-error;
+  color: $color-white;
+  
+  &:active {
+    background: darken($color-error, 8%);
+    transform: scale(0.97);
+  }
+}
+
+// ============================================================
+// iOS 26 风格输入框
+// ============================================================
+
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  border: none;
+  background: $surface-100;
+  font-size: $font-size-md;
+  color: $surface-900;
+  transition: all 0.2s ease;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+  
+  &:focus {
+    background: $surface-150;
+  }
+}
+
+@mixin input-glass {
+  @include input-base;
+  @include liquid-glass-thin;
+  
+  &:focus {
+    background: $glass-white;
+    border-color: rgba($primary-500, 0.3);
+  }
+}
+
+// ============================================================
+// iOS 26 风格 Pill 标签
+// ============================================================
+
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+@mixin pill-filled {
+  @include pill;
+  background: $primary-500;
+  color: $color-white;
+}
+
+@mixin pill-tinted {
+  @include pill;
+  background: rgba($primary-500, 0.12);
+  color: $primary-500;
+}
+
+@mixin pill-glass {
+  @include pill;
+  @include liquid-glass-thin;
+  color: $surface-900;
+}
+
+@mixin pill-gray {
+  @include pill;
+  background: $surface-100;
+  color: $surface-600;
+}
+
+// ============================================================
+// iOS 26 风格头像
+// ============================================================
+
+@mixin avatar($size: 88rpx) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $surface-200, $surface-300);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+// ============================================================
+// 空状态
+// ============================================================
+
+@mixin empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-4xl $spacing-2xl;
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 120rpx;
+    margin-bottom: $spacing-xl;
+    opacity: 0.25;
+  }
+  
+  .empty-title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $surface-900;
+    margin-bottom: $spacing-sm;
+  }
+  
+  .empty-desc {
+    font-size: $font-size-base;
+    color: $surface-500;
+    line-height: $line-height-relaxed;
+    max-width: 500rpx;
+  }
+}
+
+// ============================================================
+// iOS 26 风格 FAB（浮动操作按钮）
+// ============================================================
+
+@mixin fab {
+  position: fixed;
+  right: $spacing-lg;
+  bottom: calc(32rpx + 100rpx + env(safe-area-inset-bottom));
+  width: 120rpx;
+  height: 120rpx;
+  background: $primary-500;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  
+  text {
+    font-size: 52rpx;
+    color: $color-white;
+  }
+  
+  &:active {
+    transform: scale(0.92);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+}
+
+@mixin fab-glass {
+  @include fab;
+  @include liquid-glass;
+  background: $glass-white;
+  box-shadow: $shadow-lg;
+  
+  text {
+    color: $primary-500;
+  }
+}
+
+// ============================================================
+// iOS 26 风格 Section Header
+// ============================================================
+
+@mixin section-header {
+  padding: $spacing-xl $spacing-lg $spacing-md;
+  
+  .section-title {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $surface-500;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+  }
+}
+
+// ============================================================
+// iOS 26 风格搜索框
+// ============================================================
+
+@mixin search-bar {
+  display: flex;
+  align-items: center;
+  padding: $spacing-sm $spacing-md;
+  background: rgba($surface-500, 0.12);
+  border-radius: $radius-md;
+  
+  .search-icon {
+    color: $surface-400;
+    margin-right: $spacing-sm;
+    font-size: $font-size-lg;
+  }
+  
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: $font-size-md;
+    color: $surface-900;
+    
+    &::placeholder {
+      color: $surface-400;
+    }
+  }
+}
+
+@mixin search-bar-glass {
+  @include search-bar;
+  @include liquid-glass-thin;
+  background: $glass-white-thin;
+}
+
+// ============================================================
+// iOS 26 风格 Tab Bar
+// ============================================================
+
+@mixin tab-bar-glass {
+  position: fixed;
+  left: $spacing-lg;
+  right: $spacing-lg;
+  bottom: calc($spacing-lg + env(safe-area-inset-bottom));
+  @include liquid-glass;
+  border-radius: $radius-xl;
+  padding: $spacing-sm;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+// ============================================================
+// 进度条
+// ============================================================
+
+@mixin progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: rgba($surface-500, 0.15);
+  border-radius: $radius-full;
+  overflow: hidden;
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $primary-400, $primary-500);
+    border-radius: $radius-full;
+    transition: width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+// ============================================================
+// 骨架屏
+// ============================================================
+
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    $surface-100 0%,
+    $surface-150 50%,
+    $surface-100 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: $radius-sm;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ============================================================
+// 动画曲线 - iOS 26 弹性动画
+// ============================================================
+
+$ease-spring: cubic-bezier(0.25, 0.1, 0.25, 1.5);
+$ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+$ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);

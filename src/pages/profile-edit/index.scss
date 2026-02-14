@@ -1,0 +1,471 @@
+/**
+ * 编辑资料页面样式 - iOS 26 Liquid Glass 风格
+ * 采用 Liquid Glass 材质与优雅动画
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 入场动画
+// ============================================================
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes borderRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// 页面容器
+// ============================================================
+.profile-edit-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+}
+
+// ============================================================
+// 头像区域 - Liquid Glass + 渐变边框
+// ============================================================
+.avatar-section {
+  @include liquid-glass;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-2xl $spacing-lg;
+  margin: $spacing-lg;
+  border-radius: $radius-xl;
+  animation: slideUp 0.5s $ease-spring both;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: $spacing-lg;
+}
+
+.avatar-img {
+  @include avatar(180rpx);
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  
+  // 渐变边框（旋转动画）
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -6rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-500, $color-purple, $color-pink, $color-teal);
+    z-index: -1;
+    animation: borderRotate 8s linear infinite;
+  }
+  
+  // 白色内边框
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4rpx solid $color-white;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+  }
+  
+  text {
+    font-size: $font-size-4xl;
+    color: $color-white;
+    font-weight: $font-weight-bold;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.avatar-edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, $primary-500, $color-indigo);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid $color-white;
+  box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.4);
+  z-index: 10;
+  transition: all 0.25s $ease-smooth;
+  
+  text {
+    font-size: $font-size-lg;
+    color: $color-white;
+  }
+  
+  &:active {
+    transform: scale(0.9);
+    box-shadow: 0 3rpx 12rpx rgba($primary-500, 0.5);
+  }
+}
+
+.avatar-hint {
+  font-size: $font-size-sm;
+  color: $primary-500;
+  font-weight: $font-weight-semibold;
+  
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+// ============================================================
+// iOS Grouped 风格表单 - Liquid Glass
+// ============================================================
+.form-section {
+  @include glass-card-elevated;
+  margin: 0 $spacing-lg $spacing-xl;
+  overflow: hidden;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.1s;
+  
+  // iOS 分组标题
+  &-header {
+    padding: $spacing-lg $spacing-lg $spacing-sm;
+    
+    .section-title {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      color: $surface-500;
+      text-transform: uppercase;
+      letter-spacing: 1rpx;
+    }
+  }
+}
+
+.form-item {
+  @include list-item;
+  @include list-item-separator;
+  justify-content: space-between;
+  min-height: 96rpx;
+  background: transparent;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    background: rgba($primary-500, 0.03);
+  }
+}
+
+.form-label {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $surface-900;
+  flex-shrink: 0;
+}
+
+.form-input {
+  @include input-glass;
+  flex: 1;
+  text-align: right;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  margin-left: $spacing-lg;
+  transition: all 0.25s $ease-smooth;
+  
+  &:focus {
+    text-align: left;
+    box-shadow: 0 2rpx 12rpx rgba($primary-500, 0.12);
+  }
+}
+
+.form-value {
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  color: $surface-600;
+  font-size: $font-size-lg;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  transition: all 0.2s $ease-smooth;
+  
+  .arrow {
+    margin-left: $spacing-xs;
+    font-size: $font-size-sm;
+    color: $surface-400;
+  }
+  
+  &:active {
+    background: $glass-white;
+    transform: scale(0.98);
+  }
+}
+
+// 多行文本区域
+.form-item-textarea {
+  flex-direction: column;
+  align-items: stretch;
+  padding: $spacing-lg;
+  
+  .form-label {
+    margin-bottom: $spacing-sm;
+    align-self: flex-start;
+  }
+}
+
+.form-textarea {
+  @include input-glass;
+  width: 100%;
+  min-height: 180rpx;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  line-height: $line-height-relaxed;
+  transition: all 0.25s $ease-smooth;
+  
+  &:focus {
+    box-shadow: 0 4rpx 20rpx rgba($primary-500, 0.12);
+  }
+}
+
+// ============================================================
+// iOS 风格底部操作栏 - Liquid Glass
+// ============================================================
+.action-section {
+  @include liquid-glass;
+  padding: $spacing-lg;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  margin: $spacing-lg;
+  margin-top: auto;
+  border-radius: $radius-xl;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.2s;
+}
+
+.save-btn {
+  @include btn-primary;
+  width: 100%;
+  height: 108rpx;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  border-radius: $radius-xl;
+  box-shadow: 0 8rpx 32rpx rgba($primary-500, 0.4);
+  transition: all 0.25s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.5);
+  }
+  
+  &.disabled {
+    background: $surface-300;
+    color: $surface-500;
+    box-shadow: none;
+  }
+}
+
+// ============================================================
+// iOS 风格提示文本
+// ============================================================
+.form-footer {
+  padding: $spacing-sm $spacing-lg $spacing-lg;
+  animation: fadeIn 0.4s $ease-smooth both;
+  animation-delay: 0.3s;
+  
+  .footer-text {
+    font-size: $font-size-xs;
+    color: $surface-500;
+    line-height: $line-height-relaxed;
+    text-align: center;
+  }
+}
+
+// ============================================================
+// 选择器样式 - iOS Picker + Liquid Glass
+// ============================================================
+.picker-item {
+  @include list-item;
+  @include list-item-separator;
+  background: transparent;
+  
+  &:active {
+    background: rgba($primary-500, 0.03);
+  }
+}
+
+// ============================================================
+// 开关行样式 - Liquid Glass
+// ============================================================
+.switch-item {
+  @include list-item;
+  @include list-item-separator;
+  background: transparent;
+  justify-content: space-between;
+  
+  &:active {
+    background: rgba($primary-500, 0.03);
+  }
+}
+
+// ============================================================
+// 加载状态 - Liquid Glass Overlay
+// ============================================================
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($surface-900, 0.3);
+  backdrop-filter: $blur-lg;
+  -webkit-backdrop-filter: $blur-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s $ease-smooth both;
+  
+  .loading-content {
+    @include glass-card-elevated;
+    padding: $spacing-xl $spacing-2xl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: scaleIn 0.3s $ease-bounce both;
+    
+    .loading-spinner {
+      width: 48rpx;
+      height: 48rpx;
+      border: 4rpx solid rgba($primary-500, 0.2);
+      border-top-color: $primary-500;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    .loading-text {
+      margin-top: $spacing-md;
+      font-size: $font-size-base;
+      color: $surface-600;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// 成功动画
+// ============================================================
+.success-animation {
+  .success-icon {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $color-success, $color-mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8rpx 24rpx rgba($color-success, 0.35);
+    animation: scaleIn 0.4s $ease-bounce both;
+    
+    text {
+      font-size: $font-size-2xl;
+      color: $color-white;
+    }
+  }
+}
+
+// ============================================================
+// 额外的表单元素样式
+// ============================================================
+.gender-selector {
+  display: flex;
+  gap: $spacing-sm;
+  
+  .gender-option {
+    @include liquid-glass-thin;
+    flex: 1;
+    padding: $spacing-md;
+    border-radius: $radius-lg;
+    text-align: center;
+    font-size: $font-size-base;
+    color: $surface-600;
+    transition: all 0.25s $ease-smooth;
+    
+    &.selected {
+      background: linear-gradient(135deg, $primary-500, $color-indigo);
+      color: $color-white;
+      box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.35);
+    }
+    
+    &:active:not(.selected) {
+      transform: scale(0.97);
+      background: $glass-white;
+    }
+  }
+}
+
+.date-picker {
+  @include liquid-glass-thin;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s $ease-smooth;
+  
+  .date-value {
+    font-size: $font-size-lg;
+    color: $surface-700;
+  }
+  
+  .date-placeholder {
+    font-size: $font-size-lg;
+    color: $surface-400;
+  }
+  
+  .date-icon {
+    font-size: $font-size-lg;
+    color: $surface-400;
+  }
+  
+  &:active {
+    background: $glass-white;
+    transform: scale(0.98);
+  }
+}

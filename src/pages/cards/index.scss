@@ -1,0 +1,306 @@
+/**
+ * 知识卡片列表页面样式 - iOS 26 Liquid Glass 风格
+ * 
+ * 设计规范：
+ * - Liquid Glass 材质效果
+ * - 更大圆角 (40rpx)
+ * - Pill 标签使用 tinted 风格
+ * - 鲜艳的主题色 (#0A84FF)
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.cards-page {
+  min-height: 100vh;
+  background: $surface-100;
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================================
+// 统计横幅 - Liquid Glass 风格
+// ============================================================
+.stats-banner {
+  display: flex;
+  @include glass-card;
+  padding: $spacing-xl $spacing-lg;
+  margin: $spacing-lg $spacing-lg $spacing-md;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  
+  // 分隔线
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rpx;
+    height: 60%;
+    background: rgba($surface-500, 0.2);
+  }
+  
+  &.highlight {
+    .stat-value {
+      color: $primary-500;
+    }
+  }
+}
+
+.stat-value {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.stat-label {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+}
+
+// ============================================================
+// 复习按钮 - iOS 26 主按钮
+// ============================================================
+.review-btn-container {
+  padding: 0 $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.review-btn {
+  @include btn-primary;
+  width: 100%;
+  min-height: 96rpx;
+  border-radius: $radius-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  
+  .btn-icon {
+    font-size: $font-size-xl;
+    margin-right: $spacing-sm;
+  }
+  
+  .btn-text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-white;
+  }
+}
+
+// ============================================================
+// 筛选区域 - Liquid Glass 风格
+// ============================================================
+.filter-section {
+  padding: 0 $spacing-lg $spacing-md;
+}
+
+.search-bar {
+  @include search-bar-glass;
+  margin-bottom: $spacing-sm;
+  min-height: 80rpx;
+  border-radius: $radius-lg;
+}
+
+.search-icon {
+  font-size: $font-size-lg;
+  margin-right: $spacing-sm;
+  color: $surface-400;
+}
+
+.search-input {
+  flex: 1;
+  font-size: $font-size-md;
+  color: $surface-900;
+  background: transparent;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.filter-btn {
+  @include pill-glass;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  
+  .arrow {
+    font-size: $font-size-xs;
+    margin-left: $spacing-xs;
+    color: $surface-400;
+  }
+  
+  &:active {
+    background: $glass-white-ultra;
+    transform: scale(0.96);
+  }
+}
+
+// ============================================================
+// 卡片列表 - Liquid Glass 风格
+// ============================================================
+.cards-list {
+  flex: 1;
+  padding: 0 $spacing-lg;
+}
+
+.card-item {
+  @include glass-card-elevated;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  
+  &:active {
+    background: $glass-white-ultra;
+    transform: scale(0.98);
+    transition: all 0.15s $ease-smooth;
+  }
+}
+
+.card-front,
+.card-back {
+  margin-bottom: $spacing-md;
+}
+
+.card-label {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  margin-bottom: $spacing-xs;
+  display: block;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+.card-text {
+  font-size: $font-size-lg;
+  color: $surface-900;
+  line-height: $line-height-relaxed;
+  display: block;
+}
+
+.card-back {
+  padding-top: $spacing-md;
+  border-top: 1rpx solid rgba($surface-500, 0.15);
+  
+  .card-text {
+    color: $surface-600;
+    font-size: $font-size-md;
+  }
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-sm;
+}
+
+.category-tag {
+  @include pill-tinted;
+}
+
+.tag-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-right: $spacing-xs;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.review-info {
+  font-size: $font-size-xs;
+  color: $surface-500;
+}
+
+.edit-hint {
+  font-size: $font-size-xs;
+  color: $primary-500;
+  font-weight: $font-weight-semibold;
+}
+
+// ============================================================
+// 加载状态
+// ============================================================
+.loading,
+.loading-more,
+.no-more {
+  text-align: center;
+  padding: $spacing-xl;
+  font-size: $font-size-sm;
+  color: $surface-500;
+}
+
+// ============================================================
+// 空状态 - iOS 26 风格
+// ============================================================
+.empty-state {
+  @include empty-state;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-xl;
+  opacity: 0.25;
+}
+
+.empty-text {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+}
+
+.empty-hint {
+  font-size: $font-size-base;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+  max-width: 500rpx;
+}
+
+.empty-btn {
+  @include btn-primary;
+  margin-top: $spacing-xl;
+  min-height: 96rpx;
+  padding: $spacing-md $spacing-2xl;
+  border-radius: $radius-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  
+  text {
+    color: $color-white;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+// ============================================================
+// 安全区域
+// ============================================================
+.safe-area-bottom {
+  height: 140rpx;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// ============================================================
+// 浮动按钮 - iOS 26 风格 FAB
+// ============================================================
+.fab {
+  @include fab;
+}

@@ -1,0 +1,441 @@
+/**
+ * 认证页面样式 - iOS 26 Liquid Glass
+ * 设计特点：居中布局、大量留白、玻璃材质、流畅动画
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 动画定义
+// ============================================================
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8rpx); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+// ============================================================
+// 页面容器 - 居中布局
+// ============================================================
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, rgba($primary-500, 0.03) 100%);
+  display: flex;
+  flex-direction: column;
+  padding: $spacing-2xl $spacing-xl;
+  padding-bottom: calc(#{$spacing-2xl} + env(safe-area-inset-bottom));
+  animation: fadeIn 0.6s ease;
+}
+
+// ============================================================
+// Logo 区域 - 居中显示
+// ============================================================
+.logo-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3xl 0;
+  animation: slideUp 0.8s $ease-bounce;
+}
+
+.logo-icon {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: $radius-xl;
+  background: linear-gradient(135deg, $primary-500 0%, $primary-400 50%, $color-teal 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-xl;
+  position: relative;
+  box-shadow: 
+    0 16rpx 48rpx rgba($primary-500, 0.35),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.3);
+  animation: scaleIn 0.6s $ease-bounce, float 4s ease-in-out infinite 1s;
+  
+  // 玻璃高光
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8rpx;
+    left: 12rpx;
+    right: 12rpx;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), transparent);
+    border-radius: $radius-lg $radius-lg 100% 100%;
+  }
+  
+  // 外圈光环
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6rpx;
+    border-radius: calc($radius-xl + 6rpx);
+    border: 2rpx solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+  }
+  
+  text {
+    font-size: 88rpx;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.logo-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+  letter-spacing: 2rpx;
+  animation: slideUp 0.6s ease 0.2s both;
+}
+
+.logo-subtitle {
+  font-size: $font-size-md;
+  color: $surface-500;
+  text-align: center;
+  line-height: $line-height-relaxed;
+  max-width: 500rpx;
+  animation: slideUp 0.6s ease 0.3s both;
+}
+
+// ============================================================
+// 功能特性 - Liquid Glass 图标组
+// ============================================================
+.features-section {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-3xl;
+  margin-top: $spacing-3xl;
+  animation: slideUp 0.6s ease 0.4s both;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: $radius-lg;
+  @include liquid-glass;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-md;
+  transition: all 0.3s $ease-smooth;
+  
+  text {
+    font-size: $font-size-2xl;
+  }
+  
+  &:active {
+    transform: scale(0.95);
+    background: $glass-white-ultra;
+  }
+}
+
+.feature-text {
+  font-size: $font-size-sm;
+  color: $surface-600;
+  font-weight: $font-weight-semibold;
+}
+
+// ============================================================
+// 登录区域 - Liquid Glass 风格
+// ============================================================
+.login-section {
+  padding: $spacing-2xl 0;
+  animation: slideUp 0.6s ease 0.5s both;
+}
+
+// 微信登录按钮 - 微信绿色 + Glass 效果
+.login-btn {
+  width: 100%;
+  padding: $spacing-lg $spacing-xl;
+  font-size: $font-size-lg;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  background: linear-gradient(135deg, #07C160 0%, #06B558 100%);
+  border: none;
+  transition: all 0.25s $ease-smooth;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 8rpx 24rpx rgba(7, 193, 96, 0.35),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+  
+  // 按钮高光
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+    border-radius: $radius-lg $radius-lg 100% 100%;
+  }
+  
+  // 光泽滑动效果
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transition: left 0.5s ease;
+    border: none;
+  }
+  
+  &:active {
+    background: linear-gradient(135deg, #06AD56 0%, #059C4D 100%);
+    transform: scale(0.97);
+    box-shadow: 0 4rpx 16rpx rgba(7, 193, 96, 0.4);
+    
+    &::after {
+      left: 100%;
+    }
+  }
+  
+  &[disabled] {
+    opacity: 0.5;
+    box-shadow: none;
+  }
+  
+  .btn-icon {
+    font-size: $font-size-2xl;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .btn-text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1rpx;
+  }
+}
+
+// 使用 iOS 主色的登录按钮变体
+.login-btn.primary-style {
+  background: linear-gradient(135deg, $primary-500 0%, $primary-400 100%);
+  box-shadow: 
+    0 8rpx 24rpx rgba($primary-500, 0.35),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+  
+  &:active {
+    background: linear-gradient(135deg, $primary-600 0%, $primary-500 100%);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+}
+
+// Liquid Glass 登录按钮变体
+.login-btn.glass-style {
+  @include liquid-glass;
+  box-shadow: $shadow-md;
+  
+  .btn-text {
+    color: $primary-500;
+  }
+  
+  &:active {
+    background: $glass-white-ultra;
+  }
+}
+
+// ============================================================
+// 协议区域
+// ============================================================
+.agreement-section {
+  margin-top: $spacing-xl;
+  text-align: center;
+  animation: fadeIn 0.6s ease 0.7s both;
+}
+
+.agreement-text {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+  
+  .link {
+    color: $primary-500;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// ============================================================
+// 加载状态 - Liquid Glass
+// ============================================================
+.loading-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-xl;
+  animation: fadeIn 0.4s ease;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid rgba($primary-500, 0.15);
+  border-top-color: $primary-500;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  margin-top: $spacing-lg;
+  font-size: $font-size-md;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+}
+
+// ============================================================
+// 已登录状态 - Liquid Glass 卡片
+// ============================================================
+.logged-section {
+  @include liquid-glass;
+  border-radius: $radius-xl;
+  padding: $spacing-2xl;
+  text-align: center;
+  animation: slideUp 0.6s $ease-bounce;
+}
+
+.logged-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-500, $primary-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto $spacing-lg;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 
+    0 8rpx 24rpx rgba($primary-500, 0.3),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.3);
+  
+  // 头像边框光环
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4rpx;
+    border-radius: 50%;
+    border: 2rpx solid rgba(255, 255, 255, 0.3);
+  }
+  
+  image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  
+  text {
+    font-size: $font-size-2xl;
+    color: $color-white;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.logged-name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+}
+
+.logged-hint {
+  font-size: $font-size-md;
+  color: $surface-500;
+  margin-bottom: $spacing-xl;
+}
+
+// Liquid Glass 主按钮
+.continue-btn {
+  @include btn-primary;
+  width: 100%;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  
+  text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+  }
+}
+
+// Liquid Glass 危险按钮
+.logout-btn {
+  @include btn-base;
+  width: 100%;
+  padding: $spacing-lg;
+  background: rgba($color-error, 0.12);
+  border-radius: $radius-lg;
+  
+  text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-error;
+  }
+  
+  &:active {
+    background: rgba($color-error, 0.18);
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,568 @@
+/**
+ * 卡片复习页面样式 - iOS 26 Liquid Glass 风格
+ * 翻转卡片风格 + 3D 翻转动画 + 弹性动画
+ */
+
+@import '../../styles/variables.scss';
+
+.card-review-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $primary-50 50%, $surface-50 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+// 加载状态 - 玻璃风格
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  
+  .loading-spinner {
+    width: 56rpx;
+    height: 56rpx;
+    border: 4rpx solid rgba($primary-500, 0.15);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: spin 0.8s $ease-smooth infinite;
+  }
+  
+  text {
+    margin-top: $spacing-md;
+    color: $surface-500;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// 进度条 - Liquid Glass 风格 + 渐变填充
+.progress-section {
+  padding: $spacing-lg;
+  @include liquid-glass-solid;
+  margin: $spacing-md;
+  border-radius: $radius-xl;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.progress-text {
+  font-size: $font-size-sm;
+  color: $surface-500;
+}
+
+.progress-count {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $primary-500;
+  @include pill-tinted;
+  padding: $spacing-2xs $spacing-sm;
+}
+
+.progress-bar {
+  height: 10rpx;
+  background: rgba($surface-500, 0.12);
+  border-radius: $radius-full;
+  overflow: hidden;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+    border-radius: $radius-full;
+  }
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, $primary-400, $primary-500, $color-purple);
+  border-radius: $radius-full;
+  transition: width 0.5s $ease-spring;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40rpx;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+    border-radius: $radius-full;
+  }
+}
+
+// 卡片区域
+.card-section {
+  flex: 1;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  perspective: 2000rpx;
+}
+
+// 翻转卡片容器 - 弹性动画
+.flip-card-container {
+  flex: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s $ease-spring;
+  
+  &.flipped {
+    transform: rotateY(180deg);
+  }
+}
+
+// 卡片共用样式 - Glass Card Elevated
+.review-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  @include glass-card-elevated;
+  overflow: hidden;
+}
+
+// 卡片正面 - Liquid Glass
+.card-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-xl;
+  @include glass-card-elevated;
+  backface-visibility: hidden;
+  text-align: center;
+}
+
+// 卡片背面 - Liquid Glass + 渐变
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-xl;
+  background: $glass-white;
+  backdrop-filter: $blur-md $saturate-normal;
+  -webkit-backdrop-filter: $blur-md $saturate-normal;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: $radius-xl;
+  box-shadow: $shadow-inset-glass, $shadow-lg,
+    0 0 80rpx rgba($primary-500, 0.1);
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  text-align: center;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba($primary-500, 0.05), transparent);
+    border-radius: $radius-xl $radius-xl 0 0;
+    pointer-events: none;
+  }
+}
+
+// 无翻转时的默认显示
+.card-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-xl;
+  text-align: center;
+}
+
+.card-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $primary-500;
+  text-transform: uppercase;
+  letter-spacing: 4rpx;
+  margin-bottom: $spacing-lg;
+  @include pill-tinted;
+  padding: $spacing-xs $spacing-lg;
+}
+
+.card-content {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-medium;
+  color: $surface-900;
+  line-height: $line-height-relaxed;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.card-divider {
+  width: 120rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, $primary-300, transparent);
+  margin: $spacing-xl 0;
+  border-radius: $radius-full;
+}
+
+// 显示答案按钮 - Glass 风格
+.show-answer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: $spacing-xl;
+  padding: $spacing-md $spacing-2xl;
+  @include liquid-glass;
+  border-radius: $radius-lg;
+  transition: all 0.25s $ease-spring;
+  
+  text {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $primary-500;
+    margin-right: $spacing-sm;
+  }
+  
+  .arrow-icon {
+    font-size: $font-size-sm;
+    color: $primary-500;
+    transition: transform 0.25s $ease-spring;
+  }
+  
+  &:active {
+    transform: scale(0.96);
+    background: $glass-white-ultra;
+    
+    .arrow-icon {
+      transform: translateX(8rpx);
+    }
+  }
+}
+
+// 手势提示
+.gesture-hint {
+  text-align: center;
+  padding: $spacing-md;
+  
+  text {
+    font-size: $font-size-xs;
+    color: $surface-400;
+  }
+}
+
+// 评分区域 - Liquid Glass 风格 + 彩色阴影
+.rating-section {
+  padding: $spacing-lg;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  @include liquid-glass-solid;
+  margin: $spacing-md;
+  border-radius: $radius-xl;
+}
+
+.rating-hint {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  text-align: center;
+  margin-bottom: $spacing-md;
+}
+
+.rating-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+}
+
+.rating-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-md $spacing-sm;
+  border-radius: $radius-lg;
+  transition: all 0.25s $ease-spring;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    transition: opacity 0.25s $ease-smooth;
+    border-radius: $radius-lg;
+  }
+  
+  // 忘记 - 红色 + 红色阴影
+  &.again {
+    background: rgba($color-error, 0.1);
+    box-shadow: 0 4rpx 16rpx rgba($color-error, 0.15);
+    
+    &::before {
+      background: linear-gradient(180deg, rgba($color-error, 0.2), transparent);
+    }
+    
+    .rating-text {
+      color: $color-error;
+    }
+    
+    &:active {
+      transform: scale(0.94);
+      background: rgba($color-error, 0.18);
+      box-shadow: 0 2rpx 8rpx rgba($color-error, 0.25);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+  
+  // 困难 - 橙色 + 橙色阴影
+  &.hard {
+    background: rgba($color-warning, 0.1);
+    box-shadow: 0 4rpx 16rpx rgba($color-warning, 0.15);
+    
+    &::before {
+      background: linear-gradient(180deg, rgba($color-warning, 0.2), transparent);
+    }
+    
+    .rating-text {
+      color: darken($color-warning, 5%);
+    }
+    
+    &:active {
+      transform: scale(0.94);
+      background: rgba($color-warning, 0.18);
+      box-shadow: 0 2rpx 8rpx rgba($color-warning, 0.25);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+  
+  // 良好 - 绿色 + 绿色阴影
+  &.good {
+    background: rgba($color-success, 0.1);
+    box-shadow: 0 4rpx 16rpx rgba($color-success, 0.15);
+    
+    &::before {
+      background: linear-gradient(180deg, rgba($color-success, 0.2), transparent);
+    }
+    
+    .rating-text {
+      color: $color-success;
+    }
+    
+    &:active {
+      transform: scale(0.94);
+      background: rgba($color-success, 0.18);
+      box-shadow: 0 2rpx 8rpx rgba($color-success, 0.25);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+  
+  // 简单 - 蓝色 + 蓝色阴影
+  &.easy {
+    background: rgba($primary-500, 0.1);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.15);
+    
+    &::before {
+      background: linear-gradient(180deg, rgba($primary-500, 0.2), transparent);
+    }
+    
+    .rating-text {
+      color: $primary-500;
+    }
+    
+    &:active {
+      transform: scale(0.94);
+      background: rgba($primary-500, 0.18);
+      box-shadow: 0 2rpx 8rpx rgba($primary-500, 0.25);
+      
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.rating-text {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+}
+
+.rating-days {
+  font-size: $font-size-2xs;
+  color: $surface-500;
+}
+
+// 完成状态 - iOS 庆祝风格
+.complete-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xl;
+  text-align: center;
+}
+
+.complete-icon {
+  font-size: 140rpx;
+  margin-bottom: $spacing-lg;
+  animation: celebrateBounce 0.8s $ease-spring;
+}
+
+@keyframes celebrateBounce {
+  0% { 
+    transform: scale(0.3) rotate(-15deg);
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% { 
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.complete-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+  animation: fadeInUp 0.5s $ease-spring 0.2s both;
+}
+
+.complete-text {
+  font-size: $font-size-base;
+  color: $surface-500;
+  margin-bottom: $spacing-xl;
+  animation: fadeInUp 0.5s $ease-spring 0.3s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.complete-stats {
+  display: flex;
+  gap: $spacing-2xl;
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg $spacing-xl;
+  @include glass-card-elevated;
+  animation: fadeInUp 0.5s $ease-spring 0.4s both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  background: linear-gradient(135deg, $primary-500, $color-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  margin-top: $spacing-xs;
+}
+
+.complete-btn {
+  @include btn-primary;
+  padding: $spacing-md $spacing-3xl;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  animation: fadeInUp 0.5s $ease-spring 0.5s both;
+  transition: all 0.25s $ease-spring;
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+}
+
+// 空状态
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xl;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+  opacity: 0.35;
+}
+
+.empty-text {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $surface-700;
+  margin-bottom: $spacing-sm;
+}
+
+.empty-hint {
+  font-size: $font-size-base;
+  color: $surface-500;
+  margin-bottom: $spacing-xl;
+  line-height: $line-height-relaxed;
+}
+
+.empty-btn {
+  @include btn-primary;
+  padding: $spacing-md $spacing-2xl;
+  border-radius: $radius-lg;
+  box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.3);
+}
+
+// 安全区域
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

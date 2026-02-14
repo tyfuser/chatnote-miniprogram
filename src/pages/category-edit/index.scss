@@ -1,0 +1,393 @@
+/**
+ * 编辑分区页面样式 - iOS 26 Liquid Glass 风格
+ * Liquid Glass 表单设计
+ * 
+ * 注意：此页面当前为占位页面，实际功能在 category-manage 弹窗中
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.category-edit-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $surface-150 100%);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: $surface-500;
+  font-size: $font-size-md;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 风格导航栏
+// ============================================================
+.nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg;
+  @include liquid-glass-solid;
+  border-bottom: 1rpx solid rgba($surface-200, 0.5);
+  
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $primary-500;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-medium;
+    transition: opacity 0.15s ease;
+    
+    &:active {
+      opacity: 0.5;
+    }
+  }
+  
+  .nav-title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $surface-900;
+  }
+  
+  .nav-save {
+    color: $primary-500;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    transition: opacity 0.15s ease;
+    
+    &:active {
+      opacity: 0.5;
+    }
+    
+    &.disabled {
+      color: $surface-400;
+    }
+  }
+}
+
+// ============================================================
+// 表单内容区域
+// ============================================================
+.form-content {
+  padding: $spacing-xl $spacing-lg;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass Grouped 表单分组
+// ============================================================
+.form-section {
+  @include glass-card;
+  overflow: hidden;
+  margin-bottom: $spacing-xl;
+}
+
+// 分组标题 - iOS Section Header
+.form-section-header {
+  padding: $spacing-lg $spacing-lg $spacing-sm;
+  
+  .form-section-title {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $surface-500;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+  }
+}
+
+// 分组脚注 - iOS Section Footer
+.form-section-footer {
+  padding: $spacing-sm $spacing-lg $spacing-lg;
+  
+  .form-section-note {
+    font-size: $font-size-xs;
+    color: $surface-500;
+    line-height: $line-height-relaxed;
+  }
+}
+
+// ============================================================
+// 表单行 - iOS 26 Liquid Glass Table Cell
+// ============================================================
+.form-group {
+  @include list-item-separator;
+}
+
+.form-row {
+  @include list-item;
+  background: transparent;
+}
+
+.form-label {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-regular;
+  color: $surface-900;
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: $font-size-lg;
+  color: $surface-900;
+  text-align: right;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+}
+
+// 多行文本输入
+.form-textarea-wrapper {
+  padding: 0;
+  display: block;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: $spacing-md $spacing-lg;
+  border: none;
+  background: transparent;
+  font-size: $font-size-lg;
+  color: $surface-900;
+  line-height: $line-height-relaxed;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+}
+
+.form-char-count {
+  text-align: right;
+  padding: 0 $spacing-lg $spacing-md;
+  font-size: $font-size-xs;
+  color: $surface-400;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 风格选择行 (带箭头)
+// ============================================================
+.form-picker-row {
+  @include list-item;
+  justify-content: space-between;
+  background: transparent;
+  
+  .picker-label {
+    font-size: $font-size-lg;
+    color: $surface-900;
+  }
+  
+  .picker-value {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    
+    .value-text {
+      font-size: $font-size-lg;
+      color: $surface-500;
+    }
+    
+    .value-preview {
+      width: 40rpx;
+      height: 40rpx;
+      border-radius: 50%;
+      box-shadow: $shadow-xs;
+    }
+    
+    .arrow {
+      font-size: $font-size-sm;
+      color: $surface-400;
+    }
+  }
+}
+
+// ============================================================
+// 颜色选择器 - iOS 26 Liquid Glass 风格
+// ============================================================
+.color-picker-section {
+  padding: $spacing-lg;
+  background: transparent;
+}
+
+.color-picker-label {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-bottom: $spacing-md;
+}
+
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.color-item {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s $ease-bounce;
+  box-shadow: $shadow-sm;
+  
+  &:active {
+    transform: scale(0.9);
+  }
+  
+  // 选中状态 - 外圈指示
+  &.active {
+    transform: scale(1.1);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -8rpx;
+      border: 4rpx solid;
+      border-color: inherit;
+      border-radius: 50%;
+      opacity: 0.4;
+    }
+  }
+  
+  .check {
+    font-size: $font-size-md;
+    color: $color-white;
+    font-weight: $font-weight-bold;
+    text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.25);
+  }
+}
+
+// ============================================================
+// 图标选择器 - iOS 26 Liquid Glass 风格
+// ============================================================
+.icon-picker-section {
+  padding: $spacing-lg;
+  background: transparent;
+}
+
+.icon-picker-label {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-bottom: $spacing-md;
+}
+
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.icon-item {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-2xl;
+  transition: all 0.2s $ease-bounce;
+  
+  &:active {
+    transform: scale(0.9);
+  }
+  
+  &.active {
+    background: rgba($primary-500, 0.15);
+    border: 2rpx solid $primary-500;
+    transform: scale(1.05);
+  }
+}
+
+// ============================================================
+// 底部操作区 - iOS 26 风格
+// ============================================================
+.form-actions {
+  padding: $spacing-xl $spacing-lg;
+  padding-bottom: calc(#{$spacing-xl} + env(safe-area-inset-bottom));
+}
+
+.save-btn {
+  @include btn-primary;
+  width: 100%;
+  padding: $spacing-lg;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+  
+  &.disabled {
+    opacity: 0.35;
+  }
+}
+
+.delete-btn {
+  @include btn-base;
+  width: 100%;
+  margin-top: $spacing-md;
+  padding: $spacing-lg;
+  @include liquid-glass;
+  color: $color-error;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+  
+  &:active {
+    background: rgba($color-error, 0.15);
+    transform: scale(0.97);
+  }
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 风格预览卡片
+// ============================================================
+.preview-section {
+  padding: $spacing-lg;
+}
+
+.preview-card {
+  @include glass-card;
+  padding: $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.preview-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-sm;
+  
+  text {
+    font-size: $font-size-2xl;
+  }
+}
+
+.preview-info {
+  flex: 1;
+  
+  .preview-name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $surface-900;
+    display: block;
+  }
+  
+  .preview-desc {
+    font-size: $font-size-sm;
+    color: $surface-500;
+    display: block;
+    margin-top: 4rpx;
+  }
+}

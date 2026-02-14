@@ -1,0 +1,421 @@
+/**
+ * 设置页面样式 - iOS 26 Liquid Glass 风格
+ * 
+ * 设计规范：
+ * - iOS Grouped 列表风格
+ * - 列表项 min-height: 96rpx
+ * - Liquid Glass 材质效果
+ * - Switch 行：标签左侧，Switch 右侧对齐
+ * - 更大圆角 (40rpx)
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.settings-page {
+  min-height: 100vh;
+  background: $surface-100;
+  padding-top: $spacing-lg;
+  padding-bottom: calc($spacing-xl + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+// ============================================================
+// 登录提示 - iOS 26 风格空状态
+// ============================================================
+.login-prompt {
+  @include empty-state;
+  padding: $spacing-3xl $spacing-xl;
+}
+
+.prompt-text {
+  font-size: $font-size-lg;
+  color: $surface-600;
+  margin-bottom: $spacing-xl;
+  line-height: $line-height-relaxed;
+}
+
+.login-btn {
+  @include btn-primary;
+  padding: $spacing-md $spacing-3xl;
+  min-height: 96rpx;
+  border-radius: $radius-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+}
+
+// ============================================================
+// 用户卡片 - Liquid Glass 风格
+// ============================================================
+.user-card {
+  display: flex;
+  align-items: center;
+  @include glass-card-elevated;
+  padding: $spacing-xl;
+  margin: 0 $spacing-lg $spacing-lg;
+  min-height: 140rpx;
+  
+  &:active {
+    background: $glass-white-ultra;
+    transform: scale(0.98);
+    transition: all 0.15s $ease-smooth;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: $spacing-lg;
+  background: linear-gradient(135deg, $primary-400, $primary-600);
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.3);
+  
+  &.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    text {
+      font-size: $font-size-2xl;
+      color: $color-white;
+      font-weight: $font-weight-bold;
+    }
+  }
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-2xs;
+}
+
+.user-email {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-bio {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  margin-top: $spacing-xs;
+  display: block;
+}
+
+.edit-arrow {
+  font-size: $font-size-lg;
+  color: $surface-400;
+  margin-left: $spacing-sm;
+}
+
+// ============================================================
+// iOS Grouped 风格区块
+// ============================================================
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.section-title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $surface-500;
+  margin-bottom: $spacing-sm;
+  padding-left: $spacing-2xl;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+
+.section-content {
+  @include glass-card;
+  margin: 0 $spacing-lg;
+  overflow: hidden;
+}
+
+// ============================================================
+// API 状态 - iOS 26 风格状态行
+// ============================================================
+.api-status {
+  padding: 0;
+}
+
+.status-row {
+  @include list-item;
+  @include list-item-separator;
+  justify-content: space-between;
+}
+
+.status-label {
+  font-size: $font-size-md;
+  color: $surface-900;
+  font-weight: $font-weight-regular;
+}
+
+.status-value {
+  font-size: $font-size-md;
+  color: $surface-500;
+  
+  &.active {
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+// ============================================================
+// 设置项 - iOS 26 风格列表项
+// ============================================================
+.setting-item {
+  @include list-item;
+  @include list-item-separator;
+  justify-content: space-between;
+}
+
+.setting-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.setting-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  
+  text {
+    font-size: $font-size-xl;
+    color: $color-white;
+  }
+  
+  // iOS 26 风格图标背景色
+  &.blue { background: $primary-500; }
+  &.green { background: $color-success; }
+  &.orange { background: $color-warning; }
+  &.red { background: $color-error; }
+  &.purple { background: $color-purple; }
+  &.pink { background: $color-pink; }
+  &.teal { background: $color-teal; }
+  &.gray { background: $surface-500; }
+  &.indigo { background: $color-indigo; }
+  &.mint { background: $color-mint; }
+  &.cyan { background: $color-cyan; }
+}
+
+.setting-label {
+  font-size: $font-size-md;
+  color: $surface-900;
+}
+
+.setting-right {
+  display: flex;
+  align-items: center;
+}
+
+.setting-value {
+  font-size: $font-size-md;
+  color: $surface-500;
+  margin-right: $spacing-xs;
+}
+
+.setting-arrow {
+  font-size: $font-size-sm;
+  color: $surface-400;
+}
+
+// ============================================================
+// iOS 26 风格 Switch 行
+// ============================================================
+.switch-item {
+  @include list-item;
+  @include list-item-separator;
+  justify-content: space-between;
+}
+
+.switch-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.switch-label {
+  font-size: $font-size-md;
+  color: $surface-900;
+  display: block;
+}
+
+.switch-desc {
+  font-size: $font-size-sm;
+  color: $surface-500;
+  margin-top: $spacing-2xs;
+  display: block;
+}
+
+// iOS 26 风格 Switch 开关
+.ios-switch {
+  position: relative;
+  width: 102rpx;
+  height: 62rpx;
+  border-radius: $radius-full;
+  background: $surface-200;
+  transition: background-color 0.25s $ease-smooth;
+  flex-shrink: 0;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4rpx;
+    left: 4rpx;
+    width: 54rpx;
+    height: 54rpx;
+    border-radius: 50%;
+    background: $color-white;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15), 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s $ease-spring;
+  }
+  
+  &.active {
+    background: $color-success;
+    
+    &::after {
+      transform: translateX(40rpx);
+    }
+  }
+}
+
+// ============================================================
+// 退出按钮 - iOS 26 风格危险操作
+// ============================================================
+.logout-btn {
+  @include glass-card;
+  margin: $spacing-xl $spacing-lg 0;
+  padding: 0;
+  min-height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  text {
+    font-size: $font-size-md;
+    color: $color-error;
+    font-weight: $font-weight-medium;
+  }
+  
+  &:active {
+    background: $glass-white-ultra;
+    transform: scale(0.98);
+  }
+}
+
+// ============================================================
+// 版本信息 - iOS 26 风格页脚
+// ============================================================
+.version-info {
+  text-align: center;
+  padding: $spacing-xl;
+  
+  text {
+    font-size: $font-size-xs;
+    color: $surface-400;
+  }
+}
+
+// ============================================================
+// 辅助样式
+// ============================================================
+
+// 带图标的设置项
+.setting-item-with-icon {
+  @extend .setting-item;
+  
+  .setting-icon {
+    margin-right: $spacing-md;
+  }
+}
+
+// 带副标题的设置项
+.setting-item-detailed {
+  @extend .setting-item;
+  flex-direction: column;
+  align-items: flex-start;
+  
+  .setting-subtitle {
+    font-size: $font-size-sm;
+    color: $surface-500;
+    margin-top: $spacing-2xs;
+  }
+}
+
+// Section 底部说明文字
+.section-footer {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  padding: $spacing-sm $spacing-2xl 0;
+  line-height: $line-height-relaxed;
+}
+
+// ============================================================
+// 额外的 Liquid Glass 组件
+// ============================================================
+
+// 信息卡片
+.info-card {
+  @include glass-card;
+  padding: $spacing-lg;
+  margin: 0 $spacing-lg $spacing-md;
+  
+  .info-title {
+    font-size: $font-size-sm;
+    color: $surface-500;
+    font-weight: $font-weight-medium;
+    margin-bottom: $spacing-sm;
+    text-transform: uppercase;
+    letter-spacing: 1rpx;
+  }
+  
+  .info-value {
+    font-size: $font-size-xl;
+    color: $surface-900;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// 带 Pill 标签的设置项
+.setting-item-pill {
+  @extend .setting-item;
+  
+  .setting-pill {
+    @include pill-tinted;
+    margin-right: $spacing-sm;
+  }
+}
+
+// 高亮设置项（例如 Premium 功能）
+.setting-item-premium {
+  @extend .setting-item;
+  
+  .premium-badge {
+    @include pill-filled;
+    background: linear-gradient(135deg, $color-purple, $color-pink);
+    margin-left: $spacing-sm;
+  }
+}

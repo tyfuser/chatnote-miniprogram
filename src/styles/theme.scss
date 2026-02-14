@@ -1,0 +1,254 @@
+/**
+ * 主题系统 - iOS 26 Liquid Glass
+ * 支持亮色/暗色模式
+ * 
+ * @author 小华同学 ai
+ * @created 2026-01-28
+ * @updated 2026-02-14
+ */
+
+// ============================================================
+// 亮色模式（默认）
+// ============================================================
+:root {
+  // 主色
+  --color-primary: #0A84FF;
+  --color-primary-rgb: 10, 132, 255;
+  --color-primary-light: #3898ff;
+  --color-primary-dark: #0070e0;
+  
+  // 背景色
+  --color-background: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  
+  // Glass 材质
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-thin: rgba(255, 255, 255, 0.50);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  
+  // 文字色
+  --color-text: #1c1c1e;
+  --color-text-secondary: #636366;
+  --color-text-tertiary: #8e8e93;
+  --color-text-quaternary: #aeaeb2;
+  
+  // 分隔线
+  --color-separator: #e0e0e2;
+  --color-separator-opaque: #c8c8cc;
+  
+  // 语义色
+  --color-success: #30D158;
+  --color-warning: #FF9F0A;
+  --color-error: #FF453A;
+  --color-info: #0A84FF;
+  
+  // 填充色
+  --color-fill: rgba(142, 142, 147, 0.12);
+  --color-fill-secondary: rgba(142, 142, 147, 0.16);
+  --color-fill-tertiary: rgba(142, 142, 147, 0.08);
+}
+
+// ============================================================
+// 暗色模式
+// ============================================================
+.dark-mode {
+  // 主色
+  --color-primary: #0A84FF;
+  --color-primary-rgb: 10, 132, 255;
+  --color-primary-light: #409cff;
+  --color-primary-dark: #0066cc;
+  
+  // 背景色
+  --color-background: #000000;
+  --color-surface: #1c1c1e;
+  --color-surface-elevated: #2c2c2e;
+  
+  // Glass 材质
+  --glass-bg: rgba(28, 28, 30, 0.72);
+  --glass-bg-thin: rgba(28, 28, 30, 0.50);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  
+  // 文字色
+  --color-text: #ffffff;
+  --color-text-secondary: #ebebf5;
+  --color-text-tertiary: rgba(235, 235, 245, 0.6);
+  --color-text-quaternary: rgba(235, 235, 245, 0.3);
+  
+  // 分隔线
+  --color-separator: #38383a;
+  --color-separator-opaque: #48484a;
+  
+  // 语义色
+  --color-success: #30D158;
+  --color-warning: #FF9F0A;
+  --color-error: #FF453A;
+  --color-info: #0A84FF;
+  
+  // 填充色
+  --color-fill: rgba(142, 142, 147, 0.24);
+  --color-fill-secondary: rgba(142, 142, 147, 0.32);
+  --color-fill-tertiary: rgba(142, 142, 147, 0.16);
+  
+  // 页面背景
+  page {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+  
+  // 卡片组
+  .card-group,
+  .list,
+  .form-group,
+  .card {
+    background: var(--color-surface);
+    box-shadow: none;
+    border: 1rpx solid var(--color-separator);
+  }
+  
+  // Glass 卡片
+  .glass-card,
+  .glass-card-group,
+  .glass-card-elevated {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+  
+  // 列表项
+  .list-item {
+    background: var(--color-surface);
+    
+    &:active {
+      background: var(--color-surface-elevated);
+    }
+    
+    &::after {
+      background: var(--color-separator);
+    }
+    
+    .item-title {
+      color: var(--color-text);
+    }
+    
+    .item-subtitle,
+    .item-value {
+      color: var(--color-text-secondary);
+    }
+    
+    .item-arrow {
+      color: var(--color-text-quaternary);
+    }
+  }
+  
+  // 输入框
+  .input,
+  .textarea {
+    background: var(--color-fill);
+    color: var(--color-text);
+    
+    &::placeholder {
+      color: var(--color-text-quaternary);
+    }
+  }
+  
+  // Glass 输入框
+  .input-glass {
+    background: var(--glass-bg-thin);
+    border-color: var(--glass-border);
+    color: var(--color-text);
+  }
+  
+  // 搜索框
+  .search-bar,
+  .search-bar-glass {
+    background: var(--color-fill);
+    
+    input {
+      color: var(--color-text);
+      
+      &::placeholder {
+        color: var(--color-text-quaternary);
+      }
+    }
+    
+    .search-icon {
+      color: var(--color-text-tertiary);
+    }
+  }
+  
+  // 按钮
+  .btn-secondary {
+    background: var(--color-fill);
+    color: var(--color-primary);
+  }
+  
+  .btn-glass {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+  }
+  
+  // 标签
+  .pill-gray {
+    background: var(--color-fill);
+    color: var(--color-text-secondary);
+  }
+  
+  .pill-tinted {
+    background: rgba(var(--color-primary-rgb), 0.2);
+  }
+  
+  .pill-glass {
+    background: var(--glass-bg-thin);
+    border-color: var(--glass-border);
+    color: var(--color-text);
+  }
+  
+  // 分隔线
+  .divider,
+  .divider-full {
+    background: var(--color-separator);
+  }
+  
+  // Section Header
+  .section-header .section-title,
+  .card-group-header .group-title {
+    color: var(--color-text-tertiary);
+  }
+  
+  // 页面头部
+  .page-header {
+    .page-title {
+      color: var(--color-text);
+    }
+    
+    .page-subtitle {
+      color: var(--color-text-secondary);
+    }
+  }
+  
+  // 空状态
+  .empty-state {
+    .empty-title {
+      color: var(--color-text);
+    }
+    
+    .empty-desc {
+      color: var(--color-text-secondary);
+    }
+  }
+  
+  // 骨架屏
+  .skeleton,
+  .skeleton-text,
+  .skeleton-title,
+  .skeleton-avatar,
+  .skeleton-card {
+    background: linear-gradient(
+      90deg,
+      var(--color-fill) 0%,
+      var(--color-fill-secondary) 50%,
+      var(--color-fill) 100%
+    );
+    background-size: 200% 100%;
+  }
+}

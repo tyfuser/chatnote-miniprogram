@@ -1,0 +1,511 @@
+/**
+ * 笔记详情页面样式 - iOS 26 Liquid Glass 风格
+ * 聊天气泡风格：用户消息鲜艳蓝色，AI 消息 Liquid Glass 材质
+ */
+
+@import '../../styles/variables.scss';
+
+.note-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $surface-50 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+// 加载状态 - 玻璃风格
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  
+  .loading-spinner {
+    width: 56rpx;
+    height: 56rpx;
+    border: 4rpx solid rgba($primary-500, 0.15);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: spin 0.8s $ease-smooth infinite;
+  }
+  
+  text {
+    margin-top: $spacing-md;
+    color: $surface-500;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// 笔记头部 - Liquid Glass 风格
+.note-header {
+  @include liquid-glass-solid;
+  padding: $spacing-lg $spacing-lg $spacing-md;
+  border-bottom: none;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    left: $spacing-lg;
+    right: $spacing-lg;
+    bottom: 0;
+    height: 1rpx;
+    background: linear-gradient(90deg, transparent, $surface-200, transparent);
+  }
+}
+
+.note-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-sm;
+  line-height: $line-height-tight;
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $surface-500;
+  
+  &::before {
+    content: '';
+    width: 8rpx;
+    height: 8rpx;
+    background: $primary-400;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+}
+
+// 消息列表容器 - iMessage 风格
+.messages-container {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+// 消息气泡 - iOS 26 Liquid Glass 风格
+.message-wrapper {
+  margin-bottom: $spacing-md;
+  display: flex;
+  animation: messageAppear 0.4s $ease-spring both;
+  
+  // 用户消息 - 右侧鲜艳蓝色气泡
+  &.user {
+    justify-content: flex-end;
+    
+    .message-content {
+      background: $primary-500;
+      color: $color-white;
+      border-radius: $radius-lg $radius-lg $spacing-xs $radius-lg;
+      margin-left: 80rpx;
+      box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.25);
+      
+      .message-text {
+        color: $color-white;
+      }
+    }
+  }
+  
+  // AI 消息 - 左侧 Liquid Glass 气泡
+  &.assistant {
+    justify-content: flex-start;
+    
+    .message-content {
+      @include liquid-glass;
+      border-radius: $radius-lg $radius-lg $radius-lg $spacing-xs;
+      margin-right: 80rpx;
+      
+      .message-text {
+        color: $surface-900;
+      }
+    }
+  }
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message-content {
+  padding: $spacing-md $spacing-lg;
+  max-width: 75%;
+  word-break: break-word;
+  
+  .message-text {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+  }
+}
+
+// 时间戳 - 玻璃胶囊
+.message-time {
+  text-align: center;
+  padding: $spacing-md 0;
+  
+  text {
+    @include liquid-glass-thin;
+    font-size: $font-size-xs;
+    color: $surface-500;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $radius-full;
+  }
+}
+
+// 底部操作栏 - Liquid Glass Tab Bar 风格
+.action-bar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  @include liquid-glass-solid;
+  border-top: none;
+  margin: 0 $spacing-md $spacing-md;
+  border-radius: $radius-xl;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-xs;
+  border-radius: $radius-md;
+  background: transparent;
+  transition: all 0.25s $ease-spring;
+  
+  .action-icon {
+    font-size: 44rpx;
+    color: $primary-500;
+    transition: transform 0.25s $ease-spring;
+  }
+  
+  text:last-child {
+    font-size: $font-size-xs;
+    color: $surface-600;
+  }
+  
+  &:active {
+    background: rgba($primary-500, 0.1);
+    transform: scale(0.92);
+    
+    .action-icon {
+      transform: scale(1.1);
+    }
+  }
+  
+  &.primary {
+    background: rgba($primary-500, 0.12);
+    
+    .action-icon {
+      color: $primary-500;
+    }
+    
+    text:last-child {
+      color: $primary-600;
+      font-weight: $font-weight-medium;
+    }
+    
+    &:active {
+      background: rgba($primary-500, 0.2);
+    }
+  }
+}
+
+// 生成卡片弹窗 - iOS Action Sheet 风格
+.card-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: $blur-md;
+  -webkit-backdrop-filter: $blur-md;
+  animation: fadeIn 0.3s $ease-smooth;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  position: absolute;
+  left: $spacing-sm;
+  right: $spacing-sm;
+  bottom: $spacing-sm;
+  max-height: 85vh;
+  @include liquid-glass;
+  background: $glass-white-ultra;
+  border-radius: $radius-2xl;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.4s $ease-spring;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg;
+  border-bottom: 1rpx solid rgba($surface-200, 0.5);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+}
+
+.modal-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: $surface-400;
+  background: rgba($surface-500, 0.1);
+  border-radius: 50%;
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.9);
+    background: rgba($surface-500, 0.2);
+  }
+}
+
+.modal-body {
+  flex: 1;
+  padding: $spacing-lg;
+  overflow-y: auto;
+  background: transparent;
+}
+
+// 消息选择 - iOS Grouped 风格
+.message-select-section {
+  margin-bottom: $spacing-lg;
+}
+
+.section-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $surface-500;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  margin-bottom: $spacing-sm;
+  margin-left: $spacing-sm;
+  display: block;
+}
+
+.messages-select-list {
+  max-height: 360rpx;
+  overflow-y: auto;
+  @include glass-card;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.message-select-item {
+  display: flex;
+  align-items: flex-start;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid rgba($surface-200, 0.5);
+  transition: all 0.2s $ease-smooth;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &.selected {
+    background: rgba($primary-500, 0.08);
+  }
+  
+  &:active {
+    background: rgba($surface-500, 0.08);
+  }
+}
+
+.message-checkbox {
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.message-preview {
+  flex: 1;
+  font-size: $font-size-base;
+  color: $surface-700;
+  line-height: $line-height-normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+// 表单区域 - Glass Card 风格
+.form-group {
+  margin-bottom: $spacing-lg;
+}
+
+.form-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $surface-500;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  margin-bottom: $spacing-sm;
+  margin-left: $spacing-sm;
+  display: block;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  padding: $spacing-md $spacing-lg;
+  @include glass-card;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  font-size: $font-size-lg;
+  color: $surface-900;
+  line-height: $line-height-relaxed;
+  box-sizing: border-box;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+  
+  &:focus {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.form-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  @include glass-card;
+  background: rgba(255, 255, 255, 0.6);
+  min-height: 88rpx;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  .picker-value {
+    font-size: $font-size-lg;
+    color: $surface-900;
+    
+    &.placeholder {
+      color: $surface-400;
+    }
+  }
+  
+  .picker-arrow {
+    font-size: $font-size-base;
+    color: $surface-400;
+  }
+}
+
+.modal-footer {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-lg;
+  padding-bottom: calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  border-top: 1rpx solid rgba($surface-200, 0.5);
+  flex-shrink: 0;
+}
+
+.cancel-btn {
+  @include btn-glass;
+  flex: 1;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+}
+
+.confirm-btn {
+  @include btn-primary;
+  flex: 1;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  font-size: $font-size-lg;
+  box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.3);
+  transition: all 0.25s $ease-spring;
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 2rpx 8rpx rgba($primary-500, 0.4);
+  }
+}
+
+// 错误状态
+.error-state {
+  @include empty-state;
+  padding: $spacing-2xl;
+}
+
+.error-icon {
+  font-size: 100rpx;
+  margin-bottom: $spacing-lg;
+  opacity: 0.5;
+}
+
+.error-text {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $surface-700;
+  margin-bottom: $spacing-lg;
+}
+
+.back-btn {
+  @include btn-primary;
+  padding: $spacing-md $spacing-2xl;
+  border-radius: $radius-lg;
+  box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.3);
+}

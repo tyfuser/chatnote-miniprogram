@@ -1,0 +1,718 @@
+/**
+ * 帖子详情页面样式 - iOS 26 Liquid Glass 风格
+ * 采用 Liquid Glass 材质与流畅动画
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 入场动画
+// ============================================================
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.post-detail-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================================
+// 加载状态 - iOS Style Spinner
+// ============================================================
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  animation: fadeIn 0.3s $ease-smooth both;
+  
+  .loading-spinner {
+    width: 48rpx;
+    height: 48rpx;
+    border: 4rpx solid $surface-200;
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  text {
+    margin-top: $spacing-md;
+    color: $surface-500;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// 帖子内容区域
+// ============================================================
+.post-content {
+  flex: 1;
+  padding: $spacing-lg;
+  padding-bottom: 0;
+}
+
+// ============================================================
+// 作者信息卡片 - Liquid Glass + 渐变边框头像
+// ============================================================
+.author-section {
+  @include glass-card-elevated;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.1s;
+  
+  &:active {
+    transform: scale(0.995);
+  }
+}
+
+.author-avatar {
+  @include avatar(88rpx);
+  margin-right: $spacing-md;
+  position: relative;
+  
+  // 渐变边框效果
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-500, $color-purple, $color-pink);
+    z-index: -1;
+    animation: fadeIn 0.5s $ease-smooth both;
+    animation-delay: 0.3s;
+  }
+  
+  image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4rpx solid $color-white;
+  }
+  
+  text {
+    font-size: $font-size-2xl;
+    color: $color-white;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.author-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.author-name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: $spacing-xs;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-time {
+  font-size: $font-size-sm;
+  color: $surface-500;
+}
+
+.follow-btn {
+  @include btn-primary;
+  padding: $spacing-sm $spacing-xl;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-full;
+  height: 68rpx;
+  box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.35);
+  transition: all 0.25s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 3rpx 12rpx rgba($primary-500, 0.4);
+  }
+  
+  &.following {
+    @include btn-glass;
+    border-radius: $radius-full;
+    box-shadow: none;
+    color: $surface-600;
+  }
+}
+
+// ============================================================
+// 文章内容卡片 - Liquid Glass Reading Style
+// ============================================================
+.article-section {
+  @include glass-card-elevated;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.2s;
+}
+
+.article-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-heavy;
+  color: $surface-900;
+  line-height: 1.3;
+  margin-bottom: $spacing-lg;
+  letter-spacing: -0.5rpx;
+}
+
+.article-body {
+  font-size: $font-size-lg;
+  color: $surface-800;
+  line-height: 1.85;
+  
+  .paragraph {
+    margin-bottom: $spacing-lg;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ============================================================
+// 标签区域 - Liquid Glass Pill Tags
+// ============================================================
+.tags-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-top: $spacing-xl;
+  padding-top: $spacing-xl;
+  border-top: 1rpx solid rgba($surface-200, 0.6);
+}
+
+.post-tag {
+  @include pill-glass;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  color: $primary-500;
+  font-weight: $font-weight-medium;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.95);
+    background: $glass-white-ultra;
+  }
+}
+
+// ============================================================
+// 嵌入内容 - Liquid Glass Attachment Cards
+// ============================================================
+.embeds-section {
+  margin-top: $spacing-xl;
+  padding-top: $spacing-xl;
+  border-top: 1rpx solid rgba($surface-200, 0.6);
+}
+
+.embeds-title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $surface-500;
+  text-transform: uppercase;
+  letter-spacing: 0.5rpx;
+  margin-bottom: $spacing-md;
+}
+
+.embed-item {
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-sm;
+  transition: all 0.2s $ease-smooth;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  &:active {
+    transform: scale(0.98);
+    background: $glass-white;
+  }
+}
+
+.embed-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  background: linear-gradient(135deg, $primary-500, $color-indigo);
+  box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.35);
+  
+  text {
+    font-size: $font-size-2xl;
+    color: $color-white;
+  }
+}
+
+.embed-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.embed-name {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $surface-900;
+  display: block;
+  margin-bottom: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.embed-type {
+  font-size: $font-size-sm;
+  color: $surface-500;
+}
+
+.embed-arrow {
+  font-size: $font-size-lg;
+  color: $surface-400;
+}
+
+// ============================================================
+// 互动数据 - iOS Stats Display + Liquid Glass
+// ============================================================
+.stats-section {
+  display: flex;
+  gap: $spacing-xl;
+  margin-top: $spacing-xl;
+  padding-top: $spacing-xl;
+  border-top: 1rpx solid rgba($surface-200, 0.6);
+}
+
+.stat-item {
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-full;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  .stat-icon {
+    font-size: $font-size-xl;
+    color: $surface-500;
+  }
+  
+  .stat-count {
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $surface-700;
+  }
+}
+
+// ============================================================
+// 评论区域 - Liquid Glass + 分隔线设计
+// ============================================================
+.comments-section {
+  @include glass-card-elevated;
+  margin-bottom: $spacing-lg;
+  overflow: hidden;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.3s;
+}
+
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-lg;
+  border-bottom: 1rpx solid rgba($surface-200, 0.6);
+}
+
+.comments-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+}
+
+.comments-count {
+  @include pill-glass;
+  font-size: $font-size-xs;
+  color: $surface-600;
+  padding: $spacing-xs $spacing-sm;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+}
+
+// 评论项 - 使用分隔线设计
+.comment-item {
+  display: flex;
+  padding: $spacing-lg;
+  position: relative;
+  transition: background 0.2s $ease-smooth;
+  
+  // 分隔线
+  &::after {
+    content: '';
+    position: absolute;
+    left: 108rpx;
+    right: $spacing-lg;
+    bottom: 0;
+    height: 1rpx;
+    background: linear-gradient(90deg, rgba($surface-200, 0.8), rgba($surface-200, 0.2));
+  }
+  
+  &:last-child::after {
+    display: none;
+  }
+  
+  &:active {
+    background: rgba($primary-500, 0.03);
+  }
+}
+
+.comment-avatar {
+  @include avatar(72rpx);
+  margin-right: $spacing-md;
+  position: relative;
+  
+  // 微妙的渐变边框
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $surface-300, $surface-400);
+    z-index: -1;
+  }
+  
+  image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2rpx solid $color-white;
+  }
+  
+  text {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $surface-600;
+  }
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+}
+
+.comment-author {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+}
+
+.comment-time {
+  font-size: $font-size-xs;
+  color: $surface-400;
+}
+
+.comment-text {
+  font-size: $font-size-base;
+  color: $surface-700;
+  line-height: 1.65;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  margin-top: $spacing-sm;
+  
+  .comment-action {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $surface-500;
+    font-size: $font-size-sm;
+    padding: $spacing-xs;
+    border-radius: $radius-sm;
+    transition: all 0.2s $ease-smooth;
+    
+    &:active {
+      color: $primary-500;
+      background: rgba($primary-500, 0.08);
+      transform: scale(0.95);
+    }
+  }
+}
+
+.no-comments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $spacing-2xl;
+  
+  .no-comments-icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.25;
+  }
+  
+  .no-comments-text {
+    font-size: $font-size-base;
+    color: $surface-500;
+  }
+}
+
+// ============================================================
+// 底部操作栏 - Liquid Glass Toolbar
+// ============================================================
+.action-bar {
+  @include liquid-glass;
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+  gap: $spacing-sm;
+  animation: slideUp 0.4s $ease-smooth both;
+}
+
+.comment-input-wrapper {
+  flex: 1;
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  border-radius: $radius-full;
+  padding: $spacing-xs $spacing-lg;
+  min-height: 76rpx;
+  transition: all 0.2s $ease-smooth;
+  
+  &:focus-within {
+    background: $glass-white;
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.12);
+  }
+}
+
+.comment-input {
+  flex: 1;
+  font-size: $font-size-base;
+  color: $surface-900;
+  background: transparent;
+  border: none;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+}
+
+.send-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $primary-500, $primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: $spacing-sm;
+  box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  transition: all 0.2s $ease-smooth;
+  
+  text {
+    font-size: $font-size-lg;
+    color: $color-white;
+  }
+  
+  &:active {
+    transform: scale(0.9);
+    box-shadow: 0 2rpx 8rpx rgba($primary-500, 0.5);
+  }
+  
+  &[disabled] {
+    background: $surface-300;
+    box-shadow: none;
+  }
+}
+
+.action-btn {
+  @include liquid-glass-thin;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 84rpx;
+  gap: 4rpx;
+  border-radius: $radius-md;
+  transition: all 0.2s $ease-smooth;
+  
+  .action-icon {
+    font-size: $font-size-xl;
+    color: $surface-600;
+    transition: all 0.2s $ease-smooth;
+  }
+  
+  .action-text {
+    font-size: $font-size-2xs;
+    color: $surface-500;
+  }
+  
+  &:active {
+    transform: scale(0.92);
+    background: $glass-white;
+  }
+  
+  &.active {
+    background: rgba($color-error, 0.08);
+    
+    .action-icon {
+      color: $color-error;
+    }
+    
+    .action-text {
+      color: $color-error;
+    }
+  }
+}
+
+// ============================================================
+// 错误状态 - iOS Empty State + Liquid Glass
+// ============================================================
+.error-state {
+  @include empty-state;
+  padding: $spacing-3xl $spacing-xl;
+  animation: fadeIn 0.4s $ease-smooth both;
+}
+
+.error-icon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-lg;
+  opacity: 0.25;
+}
+
+.error-text {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-700;
+  margin-bottom: $spacing-md;
+}
+
+.error-hint {
+  font-size: $font-size-base;
+  color: $surface-500;
+  margin-bottom: $spacing-xl;
+}
+
+.back-btn {
+  @include btn-primary;
+  padding: $spacing-md $spacing-2xl;
+  border-radius: $radius-full;
+  box-shadow: 0 6rpx 24rpx rgba($primary-500, 0.35);
+  transition: all 0.25s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// ============================================================
+// 相关推荐 - iOS Section Style + Liquid Glass
+// ============================================================
+.related-section {
+  margin: 0 $spacing-lg $spacing-lg;
+  animation: slideUp 0.5s $ease-spring both;
+  animation-delay: 0.4s;
+}
+
+.related-header {
+  @include section-header;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.related-list {
+  @include glass-card;
+  overflow: hidden;
+}
+
+.related-item {
+  @include list-item;
+  @include list-item-separator;
+  background: transparent;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    background: rgba($primary-500, 0.03);
+    transform: scale(0.99);
+  }
+  
+  .related-title {
+    flex: 1;
+    font-size: $font-size-base;
+    color: $surface-900;
+    font-weight: $font-weight-medium;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .related-arrow {
+    font-size: $font-size-sm;
+    color: $surface-400;
+    margin-left: $spacing-sm;
+  }
+}

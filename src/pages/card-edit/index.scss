@@ -1,0 +1,429 @@
+/**
+ * 编辑卡片页面样式 - iOS 26 Liquid Glass 风格
+ * Glass Card 表单 + 统计卡片 + 弹性动画
+ */
+
+@import '../../styles/variables.scss';
+
+.card-edit-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-100 0%, $surface-50 100%);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+// 加载状态 - 玻璃风格
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  
+  .loading-spinner {
+    width: 56rpx;
+    height: 56rpx;
+    border: 4rpx solid rgba($primary-500, 0.15);
+    border-top-color: $primary-500;
+    border-radius: 50%;
+    animation: spin 0.8s $ease-smooth infinite;
+  }
+  
+  text {
+    margin-top: $spacing-md;
+    color: $surface-500;
+    font-size: $font-size-sm;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// iOS Grouped 风格 Section Header
+.section-header {
+  padding: $spacing-lg $spacing-lg $spacing-sm;
+  
+  .section-title {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $surface-500;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+  }
+}
+
+// 表单区域 - Glass Card 风格
+.form-section {
+  margin: 0 $spacing-lg $spacing-lg;
+  @include glass-card;
+  overflow: hidden;
+  animation: cardAppear 0.5s $ease-spring both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $surface-500;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  padding: $spacing-lg $spacing-lg $spacing-sm;
+  display: block;
+}
+
+// 表单组 - Glass 列表项风格
+.form-group {
+  position: relative;
+  
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: $spacing-lg;
+    right: $spacing-lg;
+    bottom: 0;
+    height: 1rpx;
+    background: linear-gradient(90deg, transparent, rgba($surface-200, 0.8), transparent);
+  }
+}
+
+.form-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $surface-600;
+  padding: $spacing-md $spacing-lg $spacing-xs;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  
+  &::before {
+    content: '';
+    width: 6rpx;
+    height: 6rpx;
+    background: $primary-500;
+    border-radius: 50%;
+  }
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 200rpx;
+  padding: $spacing-sm $spacing-lg $spacing-md;
+  background: transparent;
+  border: none;
+  font-size: $font-size-lg;
+  color: $surface-900;
+  line-height: $line-height-relaxed;
+  box-sizing: border-box;
+  resize: none;
+  transition: background 0.2s $ease-smooth;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+  
+  &:focus {
+    background: rgba($primary-500, 0.03);
+  }
+}
+
+// 选择器 - Glass Picker 行样式
+.form-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  min-height: 88rpx;
+  background: transparent;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    background: rgba($primary-500, 0.05);
+  }
+  
+  .picker-label {
+    font-size: $font-size-lg;
+    color: $surface-900;
+  }
+  
+  .picker-value-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  
+  .picker-value {
+    font-size: $font-size-lg;
+    color: $surface-500;
+    transition: color 0.2s $ease-smooth;
+    
+    &.selected {
+      color: $primary-500;
+      font-weight: $font-weight-medium;
+    }
+    
+    &.placeholder {
+      color: $surface-400;
+    }
+  }
+  
+  .picker-arrow {
+    font-size: $font-size-sm;
+    color: $surface-400;
+    margin-left: $spacing-xs;
+    transition: transform 0.2s $ease-spring;
+  }
+  
+  &:active .picker-arrow {
+    transform: translateX(4rpx);
+  }
+}
+
+// 统计信息 - Glass Card Elevated 风格
+.stats-section {
+  margin: 0 $spacing-lg $spacing-lg;
+  @include glass-card-elevated;
+  padding: $spacing-lg;
+  overflow: hidden;
+  animation: cardAppear 0.5s $ease-spring 0.1s both;
+}
+
+.stats-title {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $surface-500;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  
+  &::before {
+    content: '📊';
+    font-size: $font-size-sm;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.stat-item {
+  text-align: center;
+  padding: $spacing-md $spacing-sm;
+  @include liquid-glass-thin;
+  border-radius: $radius-md;
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.stat-value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  background: linear-gradient(135deg, $primary-500, $color-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: $font-size-2xs;
+  color: $surface-500;
+  margin-top: $spacing-2xs;
+  display: block;
+}
+
+// 进度信息 - Glass Card + 渐变进度条
+.progress-info {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  @include glass-card;
+  margin: 0 $spacing-lg $spacing-lg;
+  animation: cardAppear 0.5s $ease-spring 0.15s both;
+  
+  .progress-label {
+    font-size: $font-size-base;
+    color: $surface-700;
+    font-weight: $font-weight-medium;
+  }
+  
+  .progress-bar-wrapper {
+    flex: 1;
+    height: 10rpx;
+    background: rgba($surface-500, 0.12);
+    border-radius: $radius-full;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $primary-400, $primary-500, $color-purple);
+    border-radius: $radius-full;
+    transition: width 0.4s $ease-spring;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 20rpx;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+      border-radius: $radius-full;
+    }
+  }
+  
+  .progress-value {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $primary-500;
+    min-width: 60rpx;
+    text-align: right;
+  }
+}
+
+// 按钮区域
+.action-section {
+  padding: $spacing-xl $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  animation: cardAppear 0.5s $ease-spring 0.2s both;
+}
+
+.submit-btn {
+  @include btn-primary;
+  width: 100%;
+  padding: $spacing-md;
+  font-size: $font-size-lg;
+  border-radius: $radius-lg;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  transition: all 0.25s $ease-spring;
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+  
+  &.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    box-shadow: none;
+  }
+}
+
+.delete-btn {
+  @include btn-base;
+  width: 100%;
+  padding: $spacing-md;
+  font-size: $font-size-lg;
+  border-radius: $radius-lg;
+  @include liquid-glass-thin;
+  color: $color-error;
+  transition: all 0.25s $ease-spring;
+  
+  &:active {
+    background: rgba($color-error, 0.12);
+    transform: scale(0.97);
+  }
+}
+
+// 危险操作区域
+.danger-section {
+  margin: $spacing-xl $spacing-lg 0;
+  padding-top: $spacing-lg;
+  position: relative;
+  animation: cardAppear 0.5s $ease-spring 0.25s both;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1rpx;
+    background: linear-gradient(90deg, transparent, rgba($color-error, 0.2), transparent);
+  }
+}
+
+.danger-hint {
+  font-size: $font-size-xs;
+  color: $surface-500;
+  text-align: center;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+// 字数统计 - Glass Pill
+.char-count {
+  text-align: right;
+  padding: 0 $spacing-lg $spacing-sm;
+  
+  text {
+    font-size: $font-size-xs;
+    color: $surface-400;
+    @include liquid-glass-thin;
+    padding: $spacing-2xs $spacing-sm;
+    border-radius: $radius-full;
+    
+    &.warning {
+      color: $color-warning;
+      background: rgba($color-warning, 0.12);
+    }
+    
+    &.error {
+      color: $color-error;
+      background: rgba($color-error, 0.12);
+    }
+  }
+}
+
+// 最后复习时间 - Glass Card
+.last-review-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  @include glass-card;
+  margin: 0 $spacing-lg $spacing-lg;
+  animation: cardAppear 0.5s $ease-spring 0.2s both;
+  
+  .info-label {
+    font-size: $font-size-base;
+    color: $surface-700;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    
+    &::before {
+      content: '🕐';
+      font-size: $font-size-sm;
+    }
+  }
+  
+  .info-value {
+    font-size: $font-size-base;
+    color: $primary-500;
+    font-weight: $font-weight-medium;
+  }
+}

@@ -1,0 +1,388 @@
+/**
+ * 笔记列表页面样式 - iOS 26 Liquid Glass 风格
+ * 基于 Apple WWDC 2025 发布的全新设计语言
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 页面容器
+// ============================================================
+.notes-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass Large Title 头部
+// ============================================================
+.page-header {
+  @include liquid-glass-solid;
+  padding: $spacing-xl $spacing-lg;
+  padding-bottom: $spacing-lg;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.page-title {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-lg;
+}
+
+// ============================================================
+// iOS 26 Liquid Glass 搜索框
+// ============================================================
+.search-bar {
+  @include search-bar-glass;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.98);
+    background: $glass-white;
+  }
+}
+
+.search-icon {
+  font-size: $font-size-xl;
+  color: $surface-400;
+  margin-right: $spacing-md;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: $font-size-md;
+  color: $surface-900;
+  
+  &::placeholder {
+    color: $surface-400;
+  }
+}
+
+.search-clear {
+  font-size: $font-size-xl;
+  color: $surface-400;
+  padding: $spacing-sm;
+  transition: opacity 0.15s ease;
+  
+  &:active {
+    opacity: 0.5;
+  }
+}
+
+// ============================================================
+// 筛选区域 - iOS 26 Liquid Glass Pills
+// ============================================================
+.filter-section {
+  padding: $spacing-lg;
+  @include liquid-glass-solid;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.category-scroll {
+  white-space: nowrap;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category-tags {
+  display: inline-flex;
+  gap: $spacing-md;
+  padding-right: $spacing-lg;
+}
+
+.category-tag {
+  @include pill-glass;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  transition: all 0.2s $ease-spring;
+  
+  &.active {
+    background: $primary-500;
+    color: $color-white;
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.35);
+    border-color: transparent;
+  }
+  
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+// ============================================================
+// 笔记列表 - Liquid Glass 风格
+// ============================================================
+.notes-list {
+  flex: 1;
+  padding: $spacing-lg;
+}
+
+.notes-card {
+  @include glass-card;
+  overflow: hidden;
+  margin-bottom: $spacing-lg;
+}
+
+.note-card {
+  @include glass-card;
+  overflow: hidden;
+  margin-bottom: $spacing-lg;
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.98);
+    background: $glass-white-ultra;
+  }
+}
+
+.note-header {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  padding-bottom: 0;
+}
+
+.note-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $primary-500, $primary-600);
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.3);
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: $radius-lg;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  
+  text {
+    font-size: $font-size-2xl;
+    color: $color-white;
+  }
+}
+
+.note-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: $spacing-sm;
+}
+
+.note-preview {
+  font-size: $font-size-md;
+  color: $surface-500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: $line-height-normal;
+}
+
+.note-body {
+  padding: $spacing-lg $spacing-xl;
+}
+
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg $spacing-xl;
+  border-top: 1rpx solid rgba($surface-200, 0.5);
+}
+
+.note-meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xl;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+  
+  .meta-icon {
+    font-size: $font-size-md;
+  }
+}
+
+.note-date {
+  font-size: $font-size-sm;
+  color: $surface-400;
+  font-weight: $font-weight-medium;
+}
+
+.note-arrow {
+  font-size: $font-size-xl;
+  color: $surface-300;
+}
+
+// ============================================================
+// 列表项 - Liquid Glass Grouped List Style
+// ============================================================
+.note-item {
+  @include list-item;
+  @include list-item-separator;
+  padding: $spacing-xl;
+  background: transparent;
+  transition: background 0.15s $ease-smooth;
+  
+  &:active {
+    background: rgba($surface-100, 0.5);
+  }
+}
+
+.note-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: $spacing-lg;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.note-content {
+  flex: 1;
+  min-width: 0;
+}
+
+// ============================================================
+// 加载状态
+// ============================================================
+.loading,
+.loading-more,
+.no-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2xl;
+  font-size: $font-size-sm;
+  color: $surface-500;
+  font-weight: $font-weight-medium;
+}
+
+.loading-spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid rgba($primary-500, 0.15);
+  border-top-color: $primary-500;
+  border-radius: 50%;
+  animation: spin 0.8s $ease-smooth infinite;
+  margin-right: $spacing-md;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// 空状态 - iOS 26 居中布局
+// ============================================================
+.empty-state {
+  @include empty-state;
+  flex: 1;
+  padding: $spacing-4xl $spacing-2xl;
+}
+
+.empty-icon {
+  font-size: 140rpx;
+  margin-bottom: $spacing-xl;
+  opacity: 0.25;
+}
+
+.empty-text {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $surface-900;
+  margin-bottom: $spacing-md;
+}
+
+.empty-hint {
+  font-size: $font-size-md;
+  color: $surface-500;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-2xl;
+}
+
+.empty-action {
+  @include btn-primary;
+  padding: $spacing-lg $spacing-3xl;
+  border-radius: $radius-lg;
+  font-size: $font-size-md;
+  box-shadow: 0 8rpx 24rpx rgba($primary-500, 0.35);
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 4rpx 16rpx rgba($primary-500, 0.4);
+  }
+}
+
+// ============================================================
+// FAB 按钮 - iOS 26 风格 + 鲜艳阴影
+// ============================================================
+.fab-button {
+  @include fab;
+  background: linear-gradient(135deg, $primary-500, $primary-600);
+  box-shadow: 0 12rpx 32rpx rgba($primary-500, 0.45);
+  transition: all 0.2s $ease-spring;
+  
+  &:active {
+    transform: scale(0.88);
+    box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.5);
+  }
+}
+
+// ============================================================
+// 下拉刷新
+// ============================================================
+.refresh-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+  color: $surface-500;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+// ============================================================
+// 底部安全区
+// ============================================================
+.safe-area-bottom {
+  height: calc(env(safe-area-inset-bottom) + 60rpx);
+}

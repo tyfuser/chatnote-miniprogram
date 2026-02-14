@@ -1,0 +1,636 @@
+/**
+ * AI 助手页面样式 - iOS 26 Liquid Glass 风格
+ * iMessage 风格对话 + Liquid Glass 材质
+ */
+
+@import '../../styles/variables.scss';
+
+// ============================================================
+// 入场动画
+// ============================================================
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+// ============================================================
+// 页面容器
+// ============================================================
+.ai-assistant-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, $surface-50 0%, $surface-100 100%);
+}
+
+// ============================================================
+// 消息列表 - iMessage 风格
+// ============================================================
+.messages-container {
+  flex: 1;
+  padding: $spacing-md $spacing-lg;
+  overflow-y: auto;
+  background: transparent;
+}
+
+.message-wrapper {
+  margin-bottom: $spacing-md;
+  display: flex;
+  animation-fill-mode: both;
+  animation-duration: 0.4s;
+  animation-timing-function: $ease-spring;
+  
+  // 时间戳
+  &.has-timestamp {
+    flex-direction: column;
+    
+    .message-timestamp {
+      text-align: center;
+      padding: $spacing-md 0;
+      
+      text {
+        @include liquid-glass-thin;
+        font-size: $font-size-xs;
+        color: $surface-500;
+        padding: $spacing-xs $spacing-md;
+        border-radius: $radius-full;
+      }
+    }
+  }
+  
+  // 用户消息 - iMessage 蓝色气泡 + 彩色阴影
+  &.user {
+    justify-content: flex-end;
+    animation-name: slideInRight;
+    
+    .message-bubble {
+      background: linear-gradient(135deg, $primary-500, $primary-600);
+      color: $color-white;
+      border-radius: $radius-xl $radius-xl 8rpx $radius-xl;
+      margin-left: $spacing-3xl;
+      max-width: 75%;
+      box-shadow: 0 6rpx 24rpx rgba($primary-500, 0.35);
+    }
+    
+    .message-text {
+      color: $color-white;
+    }
+  }
+  
+  // AI 消息 - Liquid Glass 气泡
+  &.assistant {
+    justify-content: flex-start;
+    animation-name: slideInLeft;
+    
+    .message-bubble {
+      @include liquid-glass;
+      color: $surface-900;
+      border-radius: $radius-xl $radius-xl $radius-xl 8rpx;
+      margin-right: $spacing-3xl;
+      max-width: 75%;
+    }
+    
+    .message-text {
+      color: $surface-900;
+    }
+  }
+}
+
+// 消息气泡
+.message-bubble {
+  padding: $spacing-md $spacing-lg;
+  word-break: break-word;
+  position: relative;
+  transition: transform 0.2s $ease-smooth;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  .message-text {
+    font-size: $font-size-lg;
+    line-height: $line-height-normal;
+  }
+}
+
+// 消息状态
+.message-status {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: $spacing-2xs;
+  
+  .status-icon {
+    font-size: $font-size-xs;
+    color: rgba($color-white, 0.8);
+  }
+}
+
+// ============================================================
+// 欢迎区域 - iOS 风格空状态 + Liquid Glass
+// ============================================================
+.welcome-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-3xl $spacing-xl;
+  flex: 1;
+  animation: fadeIn 0.5s $ease-smooth both;
+}
+
+.welcome-icon {
+  @include liquid-glass;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $spacing-xl;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+  
+  // 渐变光环
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-500, $color-purple, $color-pink);
+    z-index: -1;
+    opacity: 0.6;
+    animation: borderRotate 10s linear infinite;
+  }
+  
+  text {
+    font-size: 88rpx;
+  }
+}
+
+@keyframes borderRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.welcome-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-heavy;
+  color: $surface-900;
+  margin-bottom: $spacing-sm;
+  text-align: center;
+}
+
+.welcome-desc {
+  font-size: $font-size-md;
+  color: $surface-500;
+  text-align: center;
+  line-height: $line-height-relaxed;
+  margin-bottom: $spacing-2xl;
+  padding: 0 $spacing-xl;
+}
+
+// 快捷提示按钮 - Liquid Glass Pills
+.quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  justify-content: center;
+  padding: 0 $spacing-md;
+  max-width: 100%;
+}
+
+.prompt-btn {
+  @include liquid-glass;
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-xl;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $surface-700;
+  transition: all 0.25s $ease-smooth;
+  animation: scaleIn 0.4s $ease-bounce both;
+  
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.1 + $i * 0.08}s;
+    }
+  }
+  
+  &:active {
+    transform: scale(0.95);
+    background: $glass-white-ultra;
+    box-shadow: $shadow-md;
+  }
+}
+
+// ============================================================
+// 输入区域 - iMessage 风格 + Liquid Glass
+// ============================================================
+.input-section {
+  @include liquid-glass;
+  border-top: none;
+  padding: $spacing-sm $spacing-lg;
+  padding-bottom: calc(#{$spacing-sm} + env(safe-area-inset-bottom));
+  animation: slideUp 0.4s $ease-smooth both;
+}
+
+// 分区选择器 - Liquid Glass Pills
+.category-selector {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-xs 0 $spacing-sm;
+  
+  .selector-label {
+    font-size: $font-size-xs;
+    color: $surface-500;
+    font-weight: $font-weight-medium;
+  }
+  
+  .selector-btn {
+    @include liquid-glass-thin;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2xs;
+    padding: $spacing-2xs $spacing-md;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    color: $surface-700;
+    transition: all 0.2s $ease-smooth;
+    
+    .arrow {
+      font-size: $font-size-2xs;
+      color: $surface-500;
+    }
+    
+    &:active {
+      transform: scale(0.95);
+      background: $glass-white;
+    }
+  }
+}
+
+// 输入行
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: $spacing-sm;
+}
+
+// iOS 风格消息输入框 - Liquid Glass
+.message-input {
+  @include input-glass;
+  flex: 1;
+  min-height: 76rpx;
+  max-height: 240rpx;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-xl;
+  font-size: $font-size-lg;
+  line-height: $line-height-normal;
+  transition: all 0.25s $ease-smooth;
+  
+  &:focus {
+    box-shadow: 0 4rpx 20rpx rgba($primary-500, 0.15);
+    border-color: rgba($primary-500, 0.4);
+  }
+}
+
+// iMessage 风格发送按钮 - 渐变 + 彩色阴影
+.send-btn {
+  width: 76rpx;
+  height: 76rpx;
+  background: linear-gradient(135deg, $primary-500, $primary-600);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6rpx 20rpx rgba($primary-500, 0.4);
+  transition: all 0.2s $ease-smooth;
+  
+  text {
+    font-size: $font-size-xl;
+    color: $color-white;
+  }
+  
+  &:active {
+    transform: scale(0.9);
+    box-shadow: 0 3rpx 12rpx rgba($primary-500, 0.5);
+  }
+  
+  &.disabled {
+    background: $surface-300;
+    box-shadow: none;
+    
+    text {
+      color: $surface-500;
+    }
+  }
+}
+
+// ============================================================
+// 加载动画 - iOS 风格三点 + Liquid Glass
+// ============================================================
+.loading-dots {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: $spacing-xs 0;
+  
+  .dot {
+    width: 16rpx;
+    height: 16rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-400, $primary-500);
+    animation: ios-bounce 1.4s infinite ease-in-out both;
+    
+    &:nth-child(1) { animation-delay: -0.32s; }
+    &:nth-child(2) { animation-delay: -0.16s; }
+    &:nth-child(3) { animation-delay: 0s; }
+  }
+}
+
+@keyframes ios-bounce {
+  0%, 80%, 100% { 
+    transform: scale(0.5);
+    opacity: 0.3;
+  }
+  40% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// ============================================================
+// 打字指示器 - iMessage 风格 + Liquid Glass
+// ============================================================
+.typing-indicator {
+  @include liquid-glass;
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-xl $radius-xl $radius-xl 8rpx;
+  margin-right: auto;
+  max-width: 120rpx;
+  animation: slideInLeft 0.3s $ease-smooth both;
+}
+
+// ============================================================
+// 消息操作菜单 - iOS Context Menu + Liquid Glass
+// ============================================================
+.message-actions {
+  position: absolute;
+  top: 100%;
+  @include liquid-glass-solid;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  z-index: 100;
+  animation: scaleIn 0.2s $ease-bounce both;
+  
+  .action-item {
+    display: flex;
+    align-items: center;
+    padding: $spacing-md $spacing-lg;
+    min-width: 220rpx;
+    background: transparent;
+    transition: all 0.15s $ease-smooth;
+    
+    &:active {
+      background: rgba($primary-500, 0.05);
+    }
+    
+    &:not(:last-child) {
+      border-bottom: 1rpx solid rgba($surface-200, 0.5);
+    }
+    
+    .action-icon {
+      margin-right: $spacing-md;
+      font-size: $font-size-lg;
+      color: $surface-600;
+    }
+    
+    .action-text {
+      font-size: $font-size-lg;
+      color: $surface-900;
+      font-weight: $font-weight-medium;
+    }
+    
+    &.destructive {
+      .action-icon,
+      .action-text {
+        color: $color-error;
+      }
+    }
+  }
+}
+
+// ============================================================
+// 错误提示 - iOS Alert 风格 + Liquid Glass
+// ============================================================
+.error-toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  @include liquid-glass-solid;
+  padding: $spacing-lg $spacing-2xl;
+  border-radius: $radius-xl;
+  z-index: 1000;
+  animation: scaleIn 0.3s $ease-bounce both;
+  box-shadow: $shadow-xl;
+  
+  .error-text {
+    font-size: $font-size-md;
+    color: $surface-800;
+    text-align: center;
+    font-weight: $font-weight-medium;
+  }
+}
+
+// ============================================================
+// 滚动到底部按钮 - Liquid Glass FAB
+// ============================================================
+.scroll-to-bottom {
+  position: fixed;
+  right: $spacing-lg;
+  bottom: calc(200rpx + env(safe-area-inset-bottom));
+  @include liquid-glass;
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-lg;
+  transition: all 0.25s $ease-smooth;
+  animation: scaleIn 0.3s $ease-bounce both;
+  
+  text {
+    font-size: $font-size-xl;
+    color: $primary-500;
+  }
+  
+  &:active {
+    transform: scale(0.9);
+    box-shadow: $shadow-md;
+  }
+}
+
+// ============================================================
+// 重试按钮 - Liquid Glass
+// ============================================================
+.retry-btn {
+  @include liquid-glass-thin;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-md;
+  margin-top: $spacing-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  color: $color-error;
+  border: 1rpx solid rgba($color-error, 0.2);
+  transition: all 0.2s $ease-smooth;
+  
+  &:active {
+    background: rgba($color-error, 0.1);
+    transform: scale(0.95);
+  }
+}
+
+// ============================================================
+// AI 头像
+// ============================================================
+.ai-avatar {
+  @include avatar(64rpx);
+  margin-right: $spacing-sm;
+  flex-shrink: 0;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -3rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $color-purple, $color-pink);
+    z-index: -1;
+  }
+  
+  image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3rpx solid $color-white;
+  }
+  
+  text {
+    font-size: $font-size-xl;
+  }
+}
+
+// ============================================================
+// 代码块样式
+// ============================================================
+.code-block {
+  @include liquid-glass-thin;
+  background: rgba($surface-900, 0.05);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin: $spacing-sm 0;
+  overflow-x: auto;
+  
+  code {
+    font-family: 'SF Mono', 'Menlo', monospace;
+    font-size: $font-size-sm;
+    color: $surface-800;
+    line-height: 1.6;
+  }
+}
+
+// ============================================================
+// 消息附件预览
+// ============================================================
+.attachment-preview {
+  @include liquid-glass-thin;
+  display: flex;
+  align-items: center;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  margin-top: $spacing-sm;
+  gap: $spacing-sm;
+  
+  .attachment-icon {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: $radius-sm;
+    background: linear-gradient(135deg, $primary-500, $color-indigo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    text {
+      font-size: $font-size-sm;
+      color: $color-white;
+    }
+  }
+  
+  .attachment-name {
+    flex: 1;
+    font-size: $font-size-sm;
+    color: $surface-700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
